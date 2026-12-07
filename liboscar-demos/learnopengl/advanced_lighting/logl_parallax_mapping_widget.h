@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLParallaxMappingTab final : public Widget {
+    class LOGLParallaxMappingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLParallaxMappingTab(Widget*);
+        explicit LOGLParallaxMappingWidget(Widget*);
 
     private:
         void impl_on_mount() override;

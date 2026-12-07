@@ -1,4 +1,4 @@
-#include "logl_pbr_lighting_tab.h"
+#include "logl_pbr_lighting_widget.h"
 
 #include <liboscar/graphics/geometries/sphere_geometry.h>
 #include <liboscar/graphics/graphics.h>
@@ -60,11 +60,11 @@ namespace
     }
 }
 
-class osc::LOGLPBRLightingTab::Impl final : public WidgetPrivate {
+class osc::LOGLPBRLightingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/PBR/Lighting"; }
 
-    explicit Impl(LOGLPBRLightingTab& owner, Widget* parent) :
+    explicit Impl(LOGLPBRLightingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -155,27 +155,27 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLPBRLightingTab::id()
+CStringView osc::LOGLPBRLightingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLPBRLightingTab::LOGLPBRLightingTab(Widget* parent) :
+osc::LOGLPBRLightingWidget::LOGLPBRLightingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLPBRLightingTab::impl_on_mount()
+void osc::LOGLPBRLightingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLPBRLightingTab::impl_on_unmount()
+void osc::LOGLPBRLightingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLPBRLightingTab::impl_on_event(Event& e)
+bool osc::LOGLPBRLightingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLPBRLightingTab::impl_on_draw()
+void osc::LOGLPBRLightingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

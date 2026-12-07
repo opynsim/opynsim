@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class FrustumCullingTab final : public Widget {
+    class FrustumCullingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit FrustumCullingTab(Widget*);
+        explicit FrustumCullingWidget(Widget*);
 
     private:
         void impl_on_mount() override;

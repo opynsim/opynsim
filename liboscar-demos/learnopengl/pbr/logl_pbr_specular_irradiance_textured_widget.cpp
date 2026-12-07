@@ -1,4 +1,4 @@
-#include "logl_pbr_specular_irradiance_textured_tab.h"
+#include "logl_pbr_specular_irradiance_textured_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/graphics.h>
@@ -247,14 +247,14 @@ namespace
     };
 }
 
-class osc::LOGLPBRSpecularIrradianceTexturedTab::Impl final : public WidgetPrivate {
+class osc::LOGLPBRSpecularIrradianceTexturedWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/PBR/SpecularIrradianceTextured";
     }
 
-    explicit Impl(LOGLPBRSpecularIrradianceTexturedTab& owner, Widget* parent) :
+    explicit Impl(LOGLPBRSpecularIrradianceTexturedWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -400,27 +400,27 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLPBRSpecularIrradianceTexturedTab::id()
+CStringView osc::LOGLPBRSpecularIrradianceTexturedWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLPBRSpecularIrradianceTexturedTab::LOGLPBRSpecularIrradianceTexturedTab(Widget* owner) :
+osc::LOGLPBRSpecularIrradianceTexturedWidget::LOGLPBRSpecularIrradianceTexturedWidget(Widget* owner) :
     Widget{std::make_unique<Impl>(*this, owner)}
 {}
-void osc::LOGLPBRSpecularIrradianceTexturedTab::impl_on_mount()
+void osc::LOGLPBRSpecularIrradianceTexturedWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLPBRSpecularIrradianceTexturedTab::impl_on_unmount()
+void osc::LOGLPBRSpecularIrradianceTexturedWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLPBRSpecularIrradianceTexturedTab::impl_on_event(Event& e)
+bool osc::LOGLPBRSpecularIrradianceTexturedWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLPBRSpecularIrradianceTexturedTab::impl_on_draw()
+void osc::LOGLPBRSpecularIrradianceTexturedWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

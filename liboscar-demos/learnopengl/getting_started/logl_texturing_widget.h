@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLTexturingTab final : public Widget {
+    class LOGLTexturingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLTexturingTab(Widget*);
+        explicit LOGLTexturingWidget(Widget*);
 
     private:
         void impl_on_draw() override;

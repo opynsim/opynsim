@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLPointShadowsTab final : public Widget {
+    class LOGLPointShadowsWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLPointShadowsTab(Widget*);
+        explicit LOGLPointShadowsWidget(Widget*);
 
     private:
         void impl_on_mount() override;

@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class HittestTab final : public Widget {
+    class HittestWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit HittestTab(Widget*);
+        explicit HittestWidget(Widget*);
 
     private:
         void impl_on_mount() override;

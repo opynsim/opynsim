@@ -1,4 +1,4 @@
-#include "logl_shadow_mapping_tab.h"
+#include "logl_shadow_mapping_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/color_render_buffer_format.h>
@@ -78,14 +78,14 @@ namespace
     }
 }
 
-class osc::LOGLShadowMappingTab::Impl final : public WidgetPrivate {
+class osc::LOGLShadowMappingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedLighting/ShadowMapping";
     }
 
-    explicit Impl(LOGLShadowMappingTab& owner, Widget* parent) :
+    explicit Impl(LOGLShadowMappingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -209,27 +209,27 @@ private:
     Vector3 light_pos_ = {-2.0f, 4.0f, -1.0f};
 };
 
-CStringView osc::LOGLShadowMappingTab::id()
+CStringView osc::LOGLShadowMappingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLShadowMappingTab::LOGLShadowMappingTab(Widget* parent) :
+osc::LOGLShadowMappingWidget::LOGLShadowMappingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLShadowMappingTab::impl_on_mount()
+void osc::LOGLShadowMappingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLShadowMappingTab::impl_on_unmount()
+void osc::LOGLShadowMappingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLShadowMappingTab::impl_on_event(Event& e)
+bool osc::LOGLShadowMappingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLShadowMappingTab::impl_on_draw()
+void osc::LOGLShadowMappingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

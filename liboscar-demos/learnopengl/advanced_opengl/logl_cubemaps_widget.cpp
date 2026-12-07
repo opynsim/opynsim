@@ -1,4 +1,4 @@
-#include "logl_cubemaps_tab.h"
+#include "logl_cubemaps_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/cubemap.h>
@@ -119,11 +119,11 @@ namespace
     }
 }
 
-class osc::LOGLCubemapsTab::Impl final : public WidgetPrivate {
+class osc::LOGLCubemapsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedOpenGL/Cubemaps"; }
 
-    explicit Impl(LOGLCubemapsTab& owner, Widget* parent) :
+    explicit Impl(LOGLCubemapsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -238,27 +238,27 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLCubemapsTab::id()
+CStringView osc::LOGLCubemapsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLCubemapsTab::LOGLCubemapsTab(Widget* parent) :
+osc::LOGLCubemapsWidget::LOGLCubemapsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLCubemapsTab::impl_on_mount()
+void osc::LOGLCubemapsWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLCubemapsTab::impl_on_unmount()
+void osc::LOGLCubemapsWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLCubemapsTab::impl_on_event(Event& e)
+bool osc::LOGLCubemapsWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLCubemapsTab::impl_on_draw()
+void osc::LOGLCubemapsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

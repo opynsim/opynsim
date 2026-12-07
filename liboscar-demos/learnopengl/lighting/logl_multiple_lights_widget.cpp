@@ -1,4 +1,4 @@
-#include "logl_multiple_lights_tab.h"
+#include "logl_multiple_lights_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -117,11 +117,11 @@ namespace
     }
 }
 
-class osc::LOGLMultipleLightsTab::Impl final : public WidgetPrivate {
+class osc::LOGLMultipleLightsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Lighting/MultipleLights"; }
 
-    explicit Impl(LOGLMultipleLightsTab& owner, Widget* parent) :
+    explicit Impl(LOGLMultipleLightsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -209,27 +209,27 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLMultipleLightsTab::id()
+CStringView osc::LOGLMultipleLightsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLMultipleLightsTab::LOGLMultipleLightsTab(Widget* parent) :
+osc::LOGLMultipleLightsWidget::LOGLMultipleLightsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLMultipleLightsTab::impl_on_mount()
+void osc::LOGLMultipleLightsWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLMultipleLightsTab::impl_on_unmount()
+void osc::LOGLMultipleLightsWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLMultipleLightsTab::impl_on_event(Event& e)
+bool osc::LOGLMultipleLightsWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLMultipleLightsTab::impl_on_draw()
+void osc::LOGLMultipleLightsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

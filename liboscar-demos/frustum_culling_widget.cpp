@@ -1,4 +1,4 @@
-#include "frustum_culling_tab.h"
+#include "frustum_culling_widget.h"
 
 #include <liboscar/graphics/geometries/box_geometry.h>
 #include <liboscar/graphics/geometries/icosahedron_geometry.h>
@@ -87,11 +87,11 @@ namespace
     }
 }
 
-class osc::FrustumCullingTab::Impl final : public WidgetPrivate {
+class osc::FrustumCullingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/FrustumCulling"; }
 
-    explicit Impl(FrustumCullingTab& owner, Widget* parent) :
+    explicit Impl(FrustumCullingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -184,27 +184,27 @@ private:
     MeshBasicMaterial::PropertyBlock green_material_props_{Color::green()};
 };
 
-osc::CStringView osc::FrustumCullingTab::id()
+osc::CStringView osc::FrustumCullingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::FrustumCullingTab::FrustumCullingTab(Widget* parent) :
+osc::FrustumCullingWidget::FrustumCullingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::FrustumCullingTab::impl_on_mount()
+void osc::FrustumCullingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::FrustumCullingTab::impl_on_unmount()
+void osc::FrustumCullingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::FrustumCullingTab::impl_on_event(Event& e)
+bool osc::FrustumCullingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::FrustumCullingTab::impl_on_draw()
+void osc::FrustumCullingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

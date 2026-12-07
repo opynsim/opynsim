@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class ImPlotDemoTab final : public Widget {
+    class ImPlotDemoWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit ImPlotDemoTab(Widget*);
+        explicit ImPlotDemoWidget(Widget*);
 
     private:
         void impl_on_draw() override;

@@ -1,4 +1,4 @@
-#include "im_plot_demo_tab.h"
+#include "im_plot_demo_widget.h"
 
 #include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
@@ -8,11 +8,11 @@
 
 using namespace osc;
 
-class osc::ImPlotDemoTab::Impl final : public WidgetPrivate {
+class osc::ImPlotDemoWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/ImPlot"; }
 
-    explicit Impl(ImPlotDemoTab& owner, Widget* parent) :
+    explicit Impl(ImPlotDemoWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -21,15 +21,15 @@ public:
     void on_draw() { ui::plot::show_demo_panel(); }
 };
 
-CStringView osc::ImPlotDemoTab::id()
+CStringView osc::ImPlotDemoWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::ImPlotDemoTab::ImPlotDemoTab(Widget* parent) :
+osc::ImPlotDemoWidget::ImPlotDemoWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::ImPlotDemoTab::impl_on_draw()
+void osc::ImPlotDemoWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

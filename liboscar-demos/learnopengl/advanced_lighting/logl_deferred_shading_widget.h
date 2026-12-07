@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLDeferredShadingTab final : public Widget {
+    class LOGLDeferredShadingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLDeferredShadingTab(Widget*);
+        explicit LOGLDeferredShadingWidget(Widget*);
 
     private:
         void impl_on_mount() override;

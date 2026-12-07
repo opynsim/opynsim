@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class MandelbrotTab final : public Widget {
+    class MandelbrotWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit MandelbrotTab(Widget*);
+        explicit MandelbrotWidget(Widget*);
 
     private:
         bool impl_on_event(Event&) override;

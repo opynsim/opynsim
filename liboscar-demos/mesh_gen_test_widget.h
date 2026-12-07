@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class MeshGenTestTab final : public Widget {
+    class MeshGenTestWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit MeshGenTestTab(Widget*);
+        explicit MeshGenTestWidget(Widget*);
 
     private:
         void impl_on_draw() override;

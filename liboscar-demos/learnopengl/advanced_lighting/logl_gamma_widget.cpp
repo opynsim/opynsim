@@ -1,4 +1,4 @@
-#include "logl_gamma_tab.h"
+#include "logl_gamma_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/color.h>
@@ -97,11 +97,11 @@ namespace
     }
 }
 
-class osc::LOGLGammaTab::Impl final : public WidgetPrivate {
+class osc::LOGLGammaWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/Gamma"; }
 
-    explicit Impl(LOGLGammaTab& owner, Widget* parent) :
+    explicit Impl(LOGLGammaWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -157,27 +157,27 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLGammaTab::id()
+CStringView osc::LOGLGammaWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLGammaTab::LOGLGammaTab(Widget* parent) :
+osc::LOGLGammaWidget::LOGLGammaWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLGammaTab::impl_on_mount()
+void osc::LOGLGammaWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLGammaTab::impl_on_unmount()
+void osc::LOGLGammaWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLGammaTab::impl_on_event(Event& e)
+bool osc::LOGLGammaWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLGammaTab::impl_on_draw()
+void osc::LOGLGammaWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

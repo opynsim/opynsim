@@ -1,4 +1,4 @@
-#include "logl_hdr_tab.h"
+#include "logl_hdr_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/camera.h>
@@ -82,11 +82,11 @@ namespace
     }
 }
 
-class osc::LOGLHDRTab::Impl final : public WidgetPrivate {
+class osc::LOGLHDRWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/HDR"; }
 
-    explicit Impl(LOGLHDRTab& owner, Widget* parent) :
+    explicit Impl(LOGLHDRWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -194,27 +194,27 @@ private:
     bool use_tonemap_ = true;
 };
 
-CStringView osc::LOGLHDRTab::id()
+CStringView osc::LOGLHDRWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLHDRTab::LOGLHDRTab(Widget* parent) :
+osc::LOGLHDRWidget::LOGLHDRWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLHDRTab::impl_on_mount()
+void osc::LOGLHDRWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLHDRTab::impl_on_unmount()
+void osc::LOGLHDRWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLHDRTab::impl_on_event(Event& e)
+bool osc::LOGLHDRWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLHDRTab::impl_on_draw()
+void osc::LOGLHDRWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

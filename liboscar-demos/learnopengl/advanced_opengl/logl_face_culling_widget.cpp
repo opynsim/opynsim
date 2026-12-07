@@ -1,4 +1,4 @@
-#include "logl_face_culling_tab.h"
+#include "logl_face_culling_widget.h"
 
 #include <liboscar/formats/svg.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -49,14 +49,14 @@ namespace
     }
 }
 
-class osc::LOGLFaceCullingTab::Impl final : public WidgetPrivate {
+class osc::LOGLFaceCullingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedOpenGL/FaceCulling";
     }
 
-    explicit Impl(LOGLFaceCullingTab& owner, Widget* parent) :
+    explicit Impl(LOGLFaceCullingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -119,26 +119,26 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLFaceCullingTab::id()
+CStringView osc::LOGLFaceCullingWidget::id()
 {
     return Impl::static_label();
 }
-osc::LOGLFaceCullingTab::LOGLFaceCullingTab(Widget* parent) :
+osc::LOGLFaceCullingWidget::LOGLFaceCullingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLFaceCullingTab::impl_on_mount()
+void osc::LOGLFaceCullingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLFaceCullingTab::impl_on_unmount()
+void osc::LOGLFaceCullingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLFaceCullingTab::impl_on_event(Event& e)
+bool osc::LOGLFaceCullingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLFaceCullingTab::impl_on_draw()
+void osc::LOGLFaceCullingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

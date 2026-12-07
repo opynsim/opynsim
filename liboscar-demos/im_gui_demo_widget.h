@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class ImGuiDemoTab final : public Widget {
+    class ImGuiDemoWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit ImGuiDemoTab(Widget*);
+        explicit ImGuiDemoWidget(Widget*);
 
     private:
         void impl_on_draw() override;

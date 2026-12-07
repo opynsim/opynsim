@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLSSAOTab final : public Widget {
+    class LOGLSSAOWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLSSAOTab(Widget*);
+        explicit LOGLSSAOWidget(Widget*);
 
     private:
         void impl_on_mount() override;

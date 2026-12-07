@@ -1,4 +1,4 @@
-#include "logl_coordinate_systems_tab.h"
+#include "logl_coordinate_systems_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -69,11 +69,11 @@ namespace
     }
 }
 
-class osc::LOGLCoordinateSystemsTab::Impl final : public WidgetPrivate {
+class osc::LOGLCoordinateSystemsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/CoordinateSystems"; }
 
-    explicit Impl(LOGLCoordinateSystemsTab& owner, Widget* parent) :
+    explicit Impl(LOGLCoordinateSystemsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -162,31 +162,31 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLCoordinateSystemsTab::id()
+CStringView osc::LOGLCoordinateSystemsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLCoordinateSystemsTab::LOGLCoordinateSystemsTab(Widget* parent) :
+osc::LOGLCoordinateSystemsWidget::LOGLCoordinateSystemsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLCoordinateSystemsTab::impl_on_mount()
+void osc::LOGLCoordinateSystemsWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLCoordinateSystemsTab::impl_on_unmount()
+void osc::LOGLCoordinateSystemsWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLCoordinateSystemsTab::impl_on_event(Event& e)
+bool osc::LOGLCoordinateSystemsWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLCoordinateSystemsTab::impl_on_tick()
+void osc::LOGLCoordinateSystemsWidget::impl_on_tick()
 {
     private_data().on_tick();
 }
-void osc::LOGLCoordinateSystemsTab::impl_on_draw()
+void osc::LOGLCoordinateSystemsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

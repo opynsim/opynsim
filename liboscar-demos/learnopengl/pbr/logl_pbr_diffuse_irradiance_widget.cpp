@@ -1,4 +1,4 @@
-#include "logl_pbr_diffuse_irradiance_tab.h"
+#include "logl_pbr_diffuse_irradiance_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -135,11 +135,11 @@ namespace
     }
 }
 
-class osc::LOGLPBRDiffuseIrradianceTab::Impl final : public WidgetPrivate {
+class osc::LOGLPBRDiffuseIrradianceWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/PBR/DiffuseIrradiance"; }
 
-    explicit Impl(LOGLPBRDiffuseIrradianceTab& owner, Widget* parent) :
+    explicit Impl(LOGLPBRDiffuseIrradianceWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -270,27 +270,27 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLPBRDiffuseIrradianceTab::id()
+CStringView osc::LOGLPBRDiffuseIrradianceWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLPBRDiffuseIrradianceTab::LOGLPBRDiffuseIrradianceTab(Widget* parent) :
+osc::LOGLPBRDiffuseIrradianceWidget::LOGLPBRDiffuseIrradianceWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLPBRDiffuseIrradianceTab::impl_on_mount()
+void osc::LOGLPBRDiffuseIrradianceWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLPBRDiffuseIrradianceTab::impl_on_unmount()
+void osc::LOGLPBRDiffuseIrradianceWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLPBRDiffuseIrradianceTab::impl_on_event(Event& e)
+bool osc::LOGLPBRDiffuseIrradianceWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLPBRDiffuseIrradianceTab::impl_on_draw()
+void osc::LOGLPBRDiffuseIrradianceWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

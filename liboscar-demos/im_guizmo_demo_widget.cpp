@@ -1,4 +1,4 @@
-#include "im_guizmo_demo_tab.h"
+#include "im_guizmo_demo_widget.h"
 
 #include <liboscar/graphics/geometries/grid_geometry.h>
 #include <liboscar/graphics/geometries/plane_geometry.h>
@@ -21,11 +21,11 @@
 using namespace osc::literals;
 using namespace osc;
 
-class osc::ImGuizmoDemoTab::Impl final : public WidgetPrivate {
+class osc::ImGuizmoDemoWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/ImGuizmo"; }
 
-    explicit Impl(ImGuizmoDemoTab& owner, Widget* parent) :
+    explicit Impl(ImGuizmoDemoWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -146,15 +146,15 @@ private:
     bool bounding_box_ = false;
 };
 
-CStringView osc::ImGuizmoDemoTab::id()
+CStringView osc::ImGuizmoDemoWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::ImGuizmoDemoTab::ImGuizmoDemoTab(Widget* parent) :
+osc::ImGuizmoDemoWidget::ImGuizmoDemoWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::ImGuizmoDemoTab::impl_on_draw()
+void osc::ImGuizmoDemoWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

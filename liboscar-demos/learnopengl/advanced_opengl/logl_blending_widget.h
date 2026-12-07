@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLBlendingTab final : public Widget {
+    class LOGLBlendingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLBlendingTab(Widget*);
+        explicit LOGLBlendingWidget(Widget*);
 
     private:
         void impl_on_mount() override;

@@ -1,4 +1,4 @@
-#include "logl_lighting_maps_tab.h"
+#include "logl_lighting_maps_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -47,11 +47,11 @@ namespace
     }
 }
 
-class osc::LOGLLightingMapsTab::Impl final : public WidgetPrivate {
+class osc::LOGLLightingMapsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Lighting/LightingMaps"; }
 
-    explicit Impl(LOGLLightingMapsTab& owner, Widget* parent) :
+    explicit Impl(LOGLLightingMapsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -128,27 +128,27 @@ private:
     float material_shininess_ = 64.0f;
 };
 
-CStringView osc::LOGLLightingMapsTab::id()
+CStringView osc::LOGLLightingMapsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLLightingMapsTab::LOGLLightingMapsTab(Widget* parent) :
+osc::LOGLLightingMapsWidget::LOGLLightingMapsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLLightingMapsTab::impl_on_mount()
+void osc::LOGLLightingMapsWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLLightingMapsTab::impl_on_unmount()
+void osc::LOGLLightingMapsWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLLightingMapsTab::impl_on_event(Event& e)
+bool osc::LOGLLightingMapsWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLLightingMapsTab::impl_on_draw()
+void osc::LOGLLightingMapsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

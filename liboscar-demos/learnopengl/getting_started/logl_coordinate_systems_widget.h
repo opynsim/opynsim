@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLCoordinateSystemsTab final : public Widget {
+    class LOGLCoordinateSystemsWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLCoordinateSystemsTab(Widget*);
+        explicit LOGLCoordinateSystemsWidget(Widget*);
 
     private:
         void impl_on_mount() override;

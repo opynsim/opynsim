@@ -1,4 +1,4 @@
-#include "logl_basic_lighting_tab.h"
+#include "logl_basic_lighting_widget.h"
 
 #include <liboscar/graphics/geometries/box_geometry.h>
 #include <liboscar/graphics/graphics.h>
@@ -28,11 +28,11 @@ namespace
     }
 }
 
-class osc::LOGLBasicLightingTab::Impl final : public WidgetPrivate {
+class osc::LOGLBasicLightingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Lighting/BasicLighting"; }
 
-    explicit Impl(LOGLBasicLightingTab& owner, Widget* parent) :
+    explicit Impl(LOGLBasicLightingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -120,27 +120,27 @@ private:
     float specular_strength_ = 1.0f;
 };
 
-CStringView osc::LOGLBasicLightingTab::id()
+CStringView osc::LOGLBasicLightingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLBasicLightingTab::LOGLBasicLightingTab(Widget* parent) :
+osc::LOGLBasicLightingWidget::LOGLBasicLightingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLBasicLightingTab::impl_on_mount()
+void osc::LOGLBasicLightingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLBasicLightingTab::impl_on_unmount()
+void osc::LOGLBasicLightingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLBasicLightingTab::impl_on_event(Event& e)
+bool osc::LOGLBasicLightingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLBasicLightingTab::impl_on_draw()
+void osc::LOGLBasicLightingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

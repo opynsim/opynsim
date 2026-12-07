@@ -1,4 +1,4 @@
-#include "hittest_tab.h"
+#include "hittest_widget.h"
 
 #include <liboscar/graphics/camera.h>
 #include <liboscar/graphics/geometries/aabb_geometry.h>
@@ -95,11 +95,11 @@ namespace
     }
 }
 
-class osc::HittestTab::Impl final : public WidgetPrivate {
+class osc::HittestWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/Hittest"; }
 
-    explicit Impl(HittestTab& owner, Widget* parent) :
+    explicit Impl(HittestWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -251,31 +251,31 @@ private:
     bool showing_aabbs_ = true;
 };
 
-CStringView osc::HittestTab::id()
+CStringView osc::HittestWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::HittestTab::HittestTab(Widget* parent) :
+osc::HittestWidget::HittestWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::HittestTab::impl_on_mount()
+void osc::HittestWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::HittestTab::impl_on_unmount()
+void osc::HittestWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::HittestTab::impl_on_event(Event& e)
+bool osc::HittestWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::HittestTab::impl_on_tick()
+void osc::HittestWidget::impl_on_tick()
 {
     private_data().on_tick();
 }
-void osc::HittestTab::impl_on_draw()
+void osc::HittestWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

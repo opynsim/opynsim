@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLGammaTab final : public Widget {
+    class LOGLGammaWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLGammaTab(Widget*);
+        explicit LOGLGammaWidget(Widget*);
 
     private:
         void impl_on_mount() override;

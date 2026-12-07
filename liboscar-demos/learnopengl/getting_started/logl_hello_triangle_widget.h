@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLHelloTriangleTab final : public Widget {
+    class LOGLHelloTriangleWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLHelloTriangleTab(Widget*);
+        explicit LOGLHelloTriangleWidget(Widget*);
 
     private:
         void impl_on_draw() override;

@@ -1,4 +1,4 @@
-#include "logl_bloom_tab.h"
+#include "logl_bloom_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/camera.h>
@@ -110,11 +110,11 @@ namespace
     }
 }
 
-class osc::LOGLBloomTab::Impl final : public WidgetPrivate {
+class osc::LOGLBloomWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/Bloom"; }
 
-    explicit Impl(LOGLBloomTab& owner, Widget* parent) :
+    explicit Impl(LOGLBloomWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -351,27 +351,27 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLBloomTab::id()
+CStringView osc::LOGLBloomWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLBloomTab::LOGLBloomTab(Widget* parent) :
+osc::LOGLBloomWidget::LOGLBloomWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLBloomTab::impl_on_mount()
+void osc::LOGLBloomWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLBloomTab::impl_on_unmount()
+void osc::LOGLBloomWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLBloomTab::impl_on_event(Event& e)
+bool osc::LOGLBloomWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLBloomTab::impl_on_draw()
+void osc::LOGLBloomWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

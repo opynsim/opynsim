@@ -1,4 +1,4 @@
-#include "logl_framebuffers_tab.h"
+#include "logl_framebuffers_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/camera.h>
@@ -59,14 +59,14 @@ namespace
     }
 }
 
-class osc::LOGLFramebuffersTab::Impl final : public WidgetPrivate {
+class osc::LOGLFramebuffersWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedOpenGL/Framebuffers";
     }
 
-    explicit Impl(LOGLFramebuffersTab& owner, Widget* parent) :
+    explicit Impl(LOGLFramebuffersWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -154,27 +154,27 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLFramebuffersTab::id()
+CStringView osc::LOGLFramebuffersWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLFramebuffersTab::LOGLFramebuffersTab(Widget* parent) :
+osc::LOGLFramebuffersWidget::LOGLFramebuffersWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLFramebuffersTab::impl_on_mount()
+void osc::LOGLFramebuffersWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLFramebuffersTab::impl_on_unmount()
+void osc::LOGLFramebuffersWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLFramebuffersTab::impl_on_event(Event& e)
+bool osc::LOGLFramebuffersWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLFramebuffersTab::impl_on_draw()
+void osc::LOGLFramebuffersWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

@@ -1,4 +1,4 @@
-#include "logl_texturing_tab.h"
+#include "logl_texturing_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/camera.h>
@@ -66,11 +66,11 @@ namespace
     }
 }
 
-class osc::LOGLTexturingTab::Impl final : public WidgetPrivate {
+class osc::LOGLTexturingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/GettingStarted/Texturing"; }
 
-    explicit Impl(LOGLTexturingTab& owner, Widget* parent) :
+    explicit Impl(LOGLTexturingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -96,15 +96,15 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLTexturingTab::id()
+CStringView osc::LOGLTexturingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLTexturingTab::LOGLTexturingTab(Widget* parent) :
+osc::LOGLTexturingWidget::LOGLTexturingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLTexturingTab::impl_on_draw()
+void osc::LOGLTexturingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

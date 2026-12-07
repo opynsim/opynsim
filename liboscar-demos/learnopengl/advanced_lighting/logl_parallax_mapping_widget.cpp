@@ -1,4 +1,4 @@
-#include "logl_parallax_mapping_tab.h"
+#include "logl_parallax_mapping_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -60,14 +60,14 @@ namespace
     }
 }
 
-class osc::LOGLParallaxMappingTab::Impl final : public WidgetPrivate {
+class osc::LOGLParallaxMappingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedLighting/ParallaxMapping";
     }
 
-    explicit Impl(LOGLParallaxMappingTab& owner, Widget* parent) :
+    explicit Impl(LOGLParallaxMappingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -141,27 +141,27 @@ private:
     bool parallax_mapping_enabled_ = true;
 };
 
-CStringView osc::LOGLParallaxMappingTab::id()
+CStringView osc::LOGLParallaxMappingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLParallaxMappingTab::LOGLParallaxMappingTab(Widget* parent) :
+osc::LOGLParallaxMappingWidget::LOGLParallaxMappingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLParallaxMappingTab::impl_on_mount()
+void osc::LOGLParallaxMappingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLParallaxMappingTab::impl_on_unmount()
+void osc::LOGLParallaxMappingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLParallaxMappingTab::impl_on_event(Event& e)
+bool osc::LOGLParallaxMappingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLParallaxMappingTab::impl_on_draw()
+void osc::LOGLParallaxMappingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

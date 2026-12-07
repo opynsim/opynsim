@@ -1,4 +1,4 @@
-#include "logl_csm_tab.h"
+#include "logl_csm_widget.h"
 
 #include <liboscar/graphics/camera.h>
 #include <liboscar/graphics/depth_stencil_render_buffer_params.h>
@@ -231,11 +231,11 @@ namespace
     }
 }
 
-class osc::LOGLCSMTab::Impl final : public WidgetPrivate {
+class osc::LOGLCSMWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Guest/CSM"; }
 
-    explicit Impl(LOGLCSMTab& owner, Widget* parent) :
+    explicit Impl(LOGLCSMWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -379,26 +379,26 @@ private:
     LogViewerPanel log_viewer_{&owner()};
 };
 
-osc::CStringView osc::LOGLCSMTab::id()
+osc::CStringView osc::LOGLCSMWidget::id()
 {
     return Impl::static_label();
 }
-osc::LOGLCSMTab::LOGLCSMTab(Widget* parent) :
+osc::LOGLCSMWidget::LOGLCSMWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLCSMTab::impl_on_mount()
+void osc::LOGLCSMWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLCSMTab::impl_on_unmount()
+void osc::LOGLCSMWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLCSMTab::impl_on_event(Event& e)
+bool osc::LOGLCSMWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLCSMTab::impl_on_draw()
+void osc::LOGLCSMWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

@@ -1,4 +1,4 @@
-#include "custom_widgets_tab.h"
+#include "custom_widgets_widget.h"
 
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/widget_private.h>
@@ -93,11 +93,11 @@ namespace
     }
 }
 
-class osc::CustomWidgetsTab::Impl final : public WidgetPrivate {
+class osc::CustomWidgetsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/CustomWidgets"; }
 
-    explicit Impl(CustomWidgetsTab& owner, Widget* parent) :
+    explicit Impl(CustomWidgetsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -118,15 +118,15 @@ private:
     bool toggle_state_ = false;
 };
 
-CStringView osc::CustomWidgetsTab::id()
+CStringView osc::CustomWidgetsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::CustomWidgetsTab::CustomWidgetsTab(Widget* parent) :
+osc::CustomWidgetsWidget::CustomWidgetsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::CustomWidgetsTab::impl_on_draw()
+void osc::CustomWidgetsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

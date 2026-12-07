@@ -1,4 +1,4 @@
-#include "logl_deferred_shading_tab.h"
+#include "logl_deferred_shading_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/color.h>
@@ -179,14 +179,14 @@ namespace
     };
 }
 
-class osc::LOGLDeferredShadingTab::Impl final : public WidgetPrivate {
+class osc::LOGLDeferredShadingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedLighting/DeferredShading";
     }
 
-    explicit Impl(LOGLDeferredShadingTab& owner, Widget* parent) :
+    explicit Impl(LOGLDeferredShadingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -370,27 +370,27 @@ private:
     RenderTexture output_texture_;
 };
 
-CStringView osc::LOGLDeferredShadingTab::id()
+CStringView osc::LOGLDeferredShadingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLDeferredShadingTab::LOGLDeferredShadingTab(Widget* parent) :
+osc::LOGLDeferredShadingWidget::LOGLDeferredShadingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLDeferredShadingTab::impl_on_mount()
+void osc::LOGLDeferredShadingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLDeferredShadingTab::impl_on_unmount()
+void osc::LOGLDeferredShadingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLDeferredShadingTab::impl_on_event(Event& e)
+bool osc::LOGLDeferredShadingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLDeferredShadingTab::impl_on_draw()
+void osc::LOGLDeferredShadingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

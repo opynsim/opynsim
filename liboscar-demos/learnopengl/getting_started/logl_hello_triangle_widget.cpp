@@ -1,4 +1,4 @@
-#include "logl_hello_triangle_tab.h"
+#include "logl_hello_triangle_widget.h"
 
 #include <liboscar/graphics/camera.h>
 #include <liboscar/graphics/graphics.h>
@@ -51,14 +51,14 @@ namespace
     }
 }
 
-class osc::LOGLHelloTriangleTab::Impl final : public WidgetPrivate {
+class osc::LOGLHelloTriangleWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/GettingStarted/HelloTriangle";
     }
 
-    explicit Impl(LOGLHelloTriangleTab& owner, Widget* parent) :
+    explicit Impl(LOGLHelloTriangleWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -84,15 +84,15 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::LOGLHelloTriangleTab::id()
+CStringView osc::LOGLHelloTriangleWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLHelloTriangleTab::LOGLHelloTriangleTab(Widget* parent) :
+osc::LOGLHelloTriangleWidget::LOGLHelloTriangleWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLHelloTriangleTab::impl_on_draw()
+void osc::LOGLHelloTriangleWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

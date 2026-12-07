@@ -5,11 +5,11 @@
 
 namespace osc
 {
-    class DrawingTestTab : public Widget {
+    class DrawingTestWidget : public Widget {
     public:
         static CStringView id();
 
-        explicit DrawingTestTab(Widget*);
+        explicit DrawingTestWidget(Widget*);
 
     private:
         bool impl_on_event(Event&) override;

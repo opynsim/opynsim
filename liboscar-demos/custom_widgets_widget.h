@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class CustomWidgetsTab final : public Widget {
+    class CustomWidgetsWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit CustomWidgetsTab(Widget*);
+        explicit CustomWidgetsWidget(Widget*);
 
     private:
         void impl_on_draw() override;

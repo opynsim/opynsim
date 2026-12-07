@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLFaceCullingTab final : public Widget {
+    class LOGLFaceCullingWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLFaceCullingTab(Widget*);
+        explicit LOGLFaceCullingWidget(Widget*);
 
     private:
         void impl_on_mount() override;

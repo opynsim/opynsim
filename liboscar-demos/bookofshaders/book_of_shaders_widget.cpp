@@ -1,4 +1,4 @@
-#include "book_of_shaders_tab.h"
+#include "book_of_shaders_widget.h"
 
 #include <liboscar/graphics/camera.h>
 #include <liboscar/graphics/camera_projection.h>
@@ -154,11 +154,11 @@ void main() {
     };
 }
 
-class osc::BookOfShadersTab::Impl final : public WidgetPrivate {
+class osc::BookOfShadersWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/bookofshaders/All"; }
 
-    explicit Impl(BookOfShadersTab& owner, Widget* parent) :
+    explicit Impl(BookOfShadersWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -217,15 +217,15 @@ private:
     BookOfShadersCommonProperties props_;
 };
 
-CStringView osc::BookOfShadersTab::id()
+CStringView osc::BookOfShadersWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::BookOfShadersTab::BookOfShadersTab(Widget* parent) :
+osc::BookOfShadersWidget::BookOfShadersWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::BookOfShadersTab::impl_on_draw()
+void osc::BookOfShadersWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

@@ -1,4 +1,4 @@
-#include "mandelbrot_tab.h"
+#include "mandelbrot_widget.h"
 
 #include <liboscar/graphics/geometries/plane_geometry.h>
 #include <liboscar/graphics/camera.h>
@@ -31,11 +31,11 @@ namespace
     }
 }
 
-class osc::MandelbrotTab::Impl final : public WidgetPrivate {
+class osc::MandelbrotWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/Mandelbrot"; }
 
-    explicit Impl(MandelbrotTab& owner, Widget* parent) :
+    explicit Impl(MandelbrotWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -92,19 +92,19 @@ private:
     RenderQueue render_queue_;
 };
 
-CStringView osc::MandelbrotTab::id()
+CStringView osc::MandelbrotWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::MandelbrotTab::MandelbrotTab(Widget* parent) :
+osc::MandelbrotWidget::MandelbrotWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-bool osc::MandelbrotTab::impl_on_event(Event& e)
+bool osc::MandelbrotWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::MandelbrotTab::impl_on_draw()
+void osc::MandelbrotWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

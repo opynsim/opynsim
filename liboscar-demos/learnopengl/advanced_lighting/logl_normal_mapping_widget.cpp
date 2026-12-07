@@ -1,4 +1,4 @@
-#include "logl_normal_mapping_tab.h"
+#include "logl_normal_mapping_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -59,14 +59,14 @@ namespace
     }
 }
 
-class osc::LOGLNormalMappingTab::Impl final : public WidgetPrivate {
+class osc::LOGLNormalMappingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedLighting/NormalMapping";
     }
 
-    explicit Impl(LOGLNormalMappingTab& owner, Widget* parent) :
+    explicit Impl(LOGLNormalMappingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -149,31 +149,31 @@ private:
     bool normal_mapping_enabled_ = true;
 };
 
-CStringView osc::LOGLNormalMappingTab::id()
+CStringView osc::LOGLNormalMappingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLNormalMappingTab::LOGLNormalMappingTab(Widget* parent) :
+osc::LOGLNormalMappingWidget::LOGLNormalMappingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLNormalMappingTab::impl_on_mount()
+void osc::LOGLNormalMappingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLNormalMappingTab::impl_on_unmount()
+void osc::LOGLNormalMappingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLNormalMappingTab::impl_on_event(Event& e)
+bool osc::LOGLNormalMappingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLNormalMappingTab::impl_on_tick()
+void osc::LOGLNormalMappingWidget::impl_on_tick()
 {
     private_data().on_tick();
 }
-void osc::LOGLNormalMappingTab::impl_on_draw()
+void osc::LOGLNormalMappingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

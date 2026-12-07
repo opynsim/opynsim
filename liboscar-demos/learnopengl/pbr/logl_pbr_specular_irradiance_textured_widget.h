@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLPBRSpecularIrradianceTexturedTab final : public Widget {
+    class LOGLPBRSpecularIrradianceTexturedWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLPBRSpecularIrradianceTexturedTab(Widget*);
+        explicit LOGLPBRSpecularIrradianceTexturedWidget(Widget*);
 
     private:
         void impl_on_mount() override;

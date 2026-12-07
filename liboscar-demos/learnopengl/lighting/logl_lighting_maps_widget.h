@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLLightingMapsTab final : public Widget {
+    class LOGLLightingMapsWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLLightingMapsTab(Widget*);
+        explicit LOGLLightingMapsWidget(Widget*);
 
     private:
         void impl_on_mount() override;

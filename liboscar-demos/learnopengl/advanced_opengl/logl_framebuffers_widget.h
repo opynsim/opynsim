@@ -4,11 +4,11 @@
 
 namespace osc
 {
-    class LOGLFramebuffersTab final : public Widget {
+    class LOGLFramebuffersWidget final : public Widget {
     public:
         static CStringView id();
 
-        explicit LOGLFramebuffersTab(Widget*);
+        explicit LOGLFramebuffersWidget(Widget*);
 
     private:
         void impl_on_mount() override;

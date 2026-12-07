@@ -1,4 +1,4 @@
-#include "logl_ssao_tab.h"
+#include "logl_ssao_widget.h"
 
 #include <liboscar/graphics/color_render_buffer_format.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
@@ -139,11 +139,11 @@ namespace
     }
 }
 
-class osc::LOGLSSAOTab::Impl final : public WidgetPrivate {
+class osc::LOGLSSAOWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/SSAO"; }
 
-    explicit Impl(LOGLSSAOTab& owner, Widget* parent) :
+    explicit Impl(LOGLSSAOWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -426,26 +426,26 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLSSAOTab::id()
+CStringView osc::LOGLSSAOWidget::id()
 {
     return Impl::static_label();
 }
-osc::LOGLSSAOTab::LOGLSSAOTab(Widget* parent) :
+osc::LOGLSSAOWidget::LOGLSSAOWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLSSAOTab::impl_on_mount()
+void osc::LOGLSSAOWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLSSAOTab::impl_on_unmount()
+void osc::LOGLSSAOWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLSSAOTab::impl_on_event(Event& e)
+bool osc::LOGLSSAOWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLSSAOTab::impl_on_draw()
+void osc::LOGLSSAOWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

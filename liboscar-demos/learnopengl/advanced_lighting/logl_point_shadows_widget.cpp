@@ -1,4 +1,4 @@
-#include "logl_point_shadows_tab.h"
+#include "logl_point_shadows_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/camera.h>
@@ -85,14 +85,14 @@ namespace
     }
 }
 
-class osc::LOGLPointShadowsTab::Impl final : public WidgetPrivate {
+class osc::LOGLPointShadowsWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
         return "oscar_demos/learnopengl/AdvancedLighting/PointShadows";
     }
 
-    explicit Impl(LOGLPointShadowsTab& owner, Widget* parent) :
+    explicit Impl(LOGLPointShadowsWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -239,31 +239,31 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLPointShadowsTab::id()
+CStringView osc::LOGLPointShadowsWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLPointShadowsTab::LOGLPointShadowsTab(Widget* parent) :
+osc::LOGLPointShadowsWidget::LOGLPointShadowsWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLPointShadowsTab::impl_on_mount()
+void osc::LOGLPointShadowsWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLPointShadowsTab::impl_on_unmount()
+void osc::LOGLPointShadowsWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLPointShadowsTab::impl_on_event(Event& e)
+bool osc::LOGLPointShadowsWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLPointShadowsTab::impl_on_tick()
+void osc::LOGLPointShadowsWidget::impl_on_tick()
 {
     private_data().on_tick();
 }
-void osc::LOGLPointShadowsTab::impl_on_draw()
+void osc::LOGLPointShadowsWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

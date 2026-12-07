@@ -1,4 +1,4 @@
-#include "drawing_test_tab.h"
+#include "drawing_test_widget.h"
 
 #include <liboscar/graphics/render_texture.h>
 #include <liboscar/maths/common_functions.h>
@@ -11,11 +11,11 @@
 
 using namespace osc;
 
-class osc::DrawingTestTab::Impl final : public WidgetPrivate {
+class osc::DrawingTestWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/DrawingTest"; }
 
-    explicit Impl(DrawingTestTab& owner, Widget* parent) :
+    explicit Impl(DrawingTestWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -46,22 +46,22 @@ public:
     }
 };
 
-CStringView osc::DrawingTestTab::id()
+CStringView osc::DrawingTestWidget::id()
 {
     return Impl::static_label();
 }
-osc::DrawingTestTab::DrawingTestTab(Widget* parent) :
+osc::DrawingTestWidget::DrawingTestWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-bool osc::DrawingTestTab::impl_on_event(Event& e)
+bool osc::DrawingTestWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::DrawingTestTab::impl_on_tick()
+void osc::DrawingTestWidget::impl_on_tick()
 {
     private_data().on_tick();
 }
-void osc::DrawingTestTab::impl_on_draw()
+void osc::DrawingTestWidget::impl_on_draw()
 {
     private_data().on_draw();
 }

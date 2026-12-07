@@ -1,4 +1,4 @@
-#include "logl_blending_tab.h"
+#include "logl_blending_widget.h"
 
 #include <liboscar/formats/image.h>
 #include <liboscar/graphics/graphics.h>
@@ -96,11 +96,11 @@ namespace
     }
 }
 
-class osc::LOGLBlendingTab::Impl final : public WidgetPrivate {
+class osc::LOGLBlendingWidget::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedOpenGL/Blending"; }
 
-    explicit Impl(LOGLBlendingTab& owner, Widget* parent) :
+    explicit Impl(LOGLBlendingWidget& owner, Widget* parent) :
         WidgetPrivate{owner, parent}
     {
         set_name(static_label());
@@ -188,27 +188,27 @@ private:
     PerfPanel perf_panel_{&owner()};
 };
 
-CStringView osc::LOGLBlendingTab::id()
+CStringView osc::LOGLBlendingWidget::id()
 {
     return Impl::static_label();
 }
 
-osc::LOGLBlendingTab::LOGLBlendingTab(Widget* parent) :
+osc::LOGLBlendingWidget::LOGLBlendingWidget(Widget* parent) :
     Widget{std::make_unique<Impl>(*this, parent)}
 {}
-void osc::LOGLBlendingTab::impl_on_mount()
+void osc::LOGLBlendingWidget::impl_on_mount()
 {
     private_data().on_mount();
 }
-void osc::LOGLBlendingTab::impl_on_unmount()
+void osc::LOGLBlendingWidget::impl_on_unmount()
 {
     private_data().on_unmount();
 }
-bool osc::LOGLBlendingTab::impl_on_event(Event& e)
+bool osc::LOGLBlendingWidget::impl_on_event(Event& e)
 {
     return private_data().on_event(e);
 }
-void osc::LOGLBlendingTab::impl_on_draw()
+void osc::LOGLBlendingWidget::impl_on_draw()
 {
     private_data().on_draw();
 }
