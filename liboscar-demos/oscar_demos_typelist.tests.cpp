@@ -44,15 +44,15 @@ namespace
     std::vector<NamedWidget> all_demos()
     {
         std::vector<NamedWidget> rv;
-        [&rv]<typename... Tabs>(Typelist<Tabs...>) {
-            static_assert(sizeof...(Tabs) > 0);
-            (rv.push_back(NamedWidget::create<Tabs>()), ...);
+        [&rv]<typename... Demos>(Typelist<Demos...>) {
+            static_assert(sizeof...(Demos) > 0);
+            (rv.push_back(NamedWidget::create<Demos>()), ...);
         }(OscarDemosTypelist{});
         return rv;
     }
 
     std::unique_ptr<App> g_app;  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
-    class RegisteredDemoTabsFixture : public testing::TestWithParam<NamedWidget> {
+    class RegisteredDemoWidgetsFixture : public testing::TestWithParam<NamedWidget> {
     protected:
         static void SetUpTestSuite() { g_app = std::make_unique<App>(); }
 
@@ -61,8 +61,8 @@ namespace
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    RegisteredDemoTabsTest,
-    RegisteredDemoTabsFixture,
+    RegisteredDemoWidgetsTest,
+    RegisteredDemoWidgetsFixture,
     testing::ValuesIn(all_demos()),
     [](const testing::TestParamInfo<NamedWidget>& info) {
         std::string rv{info.param.name()};
@@ -70,7 +70,7 @@ INSTANTIATE_TEST_SUITE_P(
         return rv;
     });
 
-TEST_P(RegisteredDemoTabsFixture, Check)
+TEST_P(RegisteredDemoWidgetsFixture, Check)
 {
     g_app->show<WidgetTestingScreen>(GetParam().construct(nullptr));
 }
