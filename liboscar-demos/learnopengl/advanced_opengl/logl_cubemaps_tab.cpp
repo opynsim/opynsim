@@ -30,8 +30,8 @@ namespace
     constexpr auto c_skybox_texture_filenames = std::to_array<std::string_view>({
         "skybox_right.jpg",
         "skybox_left.jpg",
-        "skybox_top.jpg",
         "skybox_bottom.jpg",
+        "skybox_top.jpg",
         "skybox_front.jpg",
         "skybox_back.jpg",
     });
