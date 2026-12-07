@@ -10,8 +10,8 @@
 #include <liboscar/graphics/render_queue.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 #include <utility>
@@ -66,13 +66,15 @@ namespace
     }
 }
 
-class osc::LOGLTexturingTab::Impl final : public TabPrivate {
+class osc::LOGLTexturingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/GettingStarted/Texturing"; }
 
     explicit Impl(LOGLTexturingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_draw()
     {
@@ -100,7 +102,7 @@ CStringView osc::LOGLTexturingTab::id()
 }
 
 osc::LOGLTexturingTab::LOGLTexturingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLTexturingTab::impl_on_draw()
 {

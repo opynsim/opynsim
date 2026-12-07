@@ -13,9 +13,9 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/utilities/assertions.h>
 
 #include <algorithm>
@@ -179,7 +179,7 @@ namespace
     };
 }
 
-class osc::LOGLDeferredShadingTab::Impl final : public TabPrivate {
+class osc::LOGLDeferredShadingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -187,8 +187,10 @@ public:
     }
 
     explicit Impl(LOGLDeferredShadingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -374,7 +376,7 @@ CStringView osc::LOGLDeferredShadingTab::id()
 }
 
 osc::LOGLDeferredShadingTab::LOGLDeferredShadingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLDeferredShadingTab::impl_on_mount()
 {

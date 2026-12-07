@@ -15,10 +15,10 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <array>
 #include <bit>
@@ -247,7 +247,7 @@ namespace
     };
 }
 
-class osc::LOGLPBRSpecularIrradianceTexturedTab::Impl final : public TabPrivate {
+class osc::LOGLPBRSpecularIrradianceTexturedTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -255,8 +255,10 @@ public:
     }
 
     explicit Impl(LOGLPBRSpecularIrradianceTexturedTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         sphere_mesh_.recalculate_tangents();  // normal mapping
     }
 
@@ -404,7 +406,7 @@ CStringView osc::LOGLPBRSpecularIrradianceTexturedTab::id()
 }
 
 osc::LOGLPBRSpecularIrradianceTexturedTab::LOGLPBRSpecularIrradianceTexturedTab(Widget* owner) :
-    Tab{std::make_unique<Impl>(*this, owner)}
+    Widget{std::make_unique<Impl>(*this, owner)}
 {}
 void osc::LOGLPBRSpecularIrradianceTexturedTab::impl_on_mount()
 {

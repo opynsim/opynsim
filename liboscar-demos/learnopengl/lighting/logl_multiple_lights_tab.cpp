@@ -10,11 +10,11 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/log_viewer_panel.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <array>
 #include <memory>
@@ -117,13 +117,15 @@ namespace
     }
 }
 
-class osc::LOGLMultipleLightsTab::Impl final : public TabPrivate {
+class osc::LOGLMultipleLightsTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Lighting/MultipleLights"; }
 
     explicit Impl(LOGLMultipleLightsTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         log_viewer_.open();
         perf_panel_.open();
     }
@@ -213,7 +215,7 @@ CStringView osc::LOGLMultipleLightsTab::id()
 }
 
 osc::LOGLMultipleLightsTab::LOGLMultipleLightsTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLMultipleLightsTab::impl_on_mount()
 {

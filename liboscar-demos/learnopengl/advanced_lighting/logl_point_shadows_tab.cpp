@@ -14,10 +14,10 @@
 #include <liboscar/maths/transform.h>
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <array>
 #include <chrono>
@@ -85,7 +85,7 @@ namespace
     }
 }
 
-class osc::LOGLPointShadowsTab::Impl final : public TabPrivate {
+class osc::LOGLPointShadowsTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -93,8 +93,10 @@ public:
     }
 
     explicit Impl(LOGLPointShadowsTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -243,7 +245,7 @@ CStringView osc::LOGLPointShadowsTab::id()
 }
 
 osc::LOGLPointShadowsTab::LOGLPointShadowsTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLPointShadowsTab::impl_on_mount()
 {

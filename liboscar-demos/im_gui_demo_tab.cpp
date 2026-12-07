@@ -1,19 +1,21 @@
 #include "im_gui_demo_tab.h"
 
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 
 using namespace osc;
 
-class osc::ImGuiDemoTab::Impl final : public TabPrivate {
+class osc::ImGuiDemoTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/ImGui"; }
 
     explicit Impl(ImGuiDemoTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_draw() { ui::show_demo_panel(); }
 };
@@ -24,7 +26,7 @@ CStringView osc::ImGuiDemoTab::id()
 }
 
 osc::ImGuiDemoTab::ImGuiDemoTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::ImGuiDemoTab::impl_on_draw()
 {

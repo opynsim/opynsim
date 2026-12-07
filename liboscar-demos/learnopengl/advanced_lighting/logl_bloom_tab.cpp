@@ -19,9 +19,9 @@
 #include <liboscar/maths/matrix_functions.h>
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <array>
 #include <memory>
@@ -110,13 +110,15 @@ namespace
     }
 }
 
-class osc::LOGLBloomTab::Impl final : public TabPrivate {
+class osc::LOGLBloomTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/Bloom"; }
 
     explicit Impl(LOGLBloomTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         scene_material_.set_array("uLightPositions", c_scene_light_positions);
         scene_material_.set_array("uLightColors", get_scene_light_colors());
     }
@@ -355,7 +357,7 @@ CStringView osc::LOGLBloomTab::id()
 }
 
 osc::LOGLBloomTab::LOGLBloomTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLBloomTab::impl_on_mount()
 {

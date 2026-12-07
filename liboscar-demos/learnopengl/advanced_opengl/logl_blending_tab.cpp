@@ -9,11 +9,11 @@
 #include <liboscar/graphics/geometries/box_geometry.h>
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/log_viewer_panel.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <array>
 #include <cstdint>
@@ -96,13 +96,15 @@ namespace
     }
 }
 
-class osc::LOGLBlendingTab::Impl final : public TabPrivate {
+class osc::LOGLBlendingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedOpenGL/Blending"; }
 
     explicit Impl(LOGLBlendingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         blending_material_.set_transparent(true);
         log_viewer_.open();
         perf_panel_.open();
@@ -192,7 +194,7 @@ CStringView osc::LOGLBlendingTab::id()
 }
 
 osc::LOGLBlendingTab::LOGLBlendingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLBlendingTab::impl_on_mount()
 {

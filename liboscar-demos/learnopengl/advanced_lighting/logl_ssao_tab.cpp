@@ -15,10 +15,10 @@
 #include <liboscar/graphics/texture2d.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/utilities/object_representation.h>
 
 #include <array>
@@ -139,13 +139,15 @@ namespace
     }
 }
 
-class osc::LOGLSSAOTab::Impl final : public TabPrivate {
+class osc::LOGLSSAOTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedLighting/SSAO"; }
 
     explicit Impl(LOGLSSAOTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -429,7 +431,7 @@ CStringView osc::LOGLSSAOTab::id()
     return Impl::static_label();
 }
 osc::LOGLSSAOTab::LOGLSSAOTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLSSAOTab::impl_on_mount()
 {

@@ -1,11 +1,11 @@
 #pragma once
 
-#include <liboscar/ui/tabs/tab.h>
+#include <liboscar/platform/widget.h>
 #include <liboscar/utilities/c_string_view.h>
 
 namespace osc
 {
-    class DrawingTestTab : public Tab {
+    class DrawingTestTab : public Widget {
     public:
         static CStringView id();
 

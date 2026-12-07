@@ -14,20 +14,22 @@
 #include <liboscar/maths/rect.h>
 #include <liboscar/maths/rect_functions.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
+#include <liboscar/platform/widget_private.h>
 
 #include <memory>
 
 using namespace osc::literals;
 using namespace osc;
 
-class osc::ImGuizmoDemoTab::Impl final : public TabPrivate {
+class osc::ImGuizmoDemoTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/ImGuizmo"; }
 
     explicit Impl(ImGuizmoDemoTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         basic_material_.set_transparent(true);
     }
 
@@ -150,7 +152,7 @@ CStringView osc::ImGuizmoDemoTab::id()
 }
 
 osc::ImGuizmoDemoTab::ImGuizmoDemoTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::ImGuizmoDemoTab::impl_on_draw()
 {

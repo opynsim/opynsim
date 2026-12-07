@@ -9,11 +9,11 @@
 #include <liboscar/graphics/render_texture.h>
 #include <liboscar/graphics/geometries/box_geometry.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/log_viewer_panel.h>
 #include <liboscar/ui/panels/perf_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 
@@ -59,7 +59,7 @@ namespace
     }
 }
 
-class osc::LOGLFramebuffersTab::Impl final : public TabPrivate {
+class osc::LOGLFramebuffersTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -67,8 +67,10 @@ public:
     }
 
     explicit Impl(LOGLFramebuffersTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -158,7 +160,7 @@ CStringView osc::LOGLFramebuffersTab::id()
 }
 
 osc::LOGLFramebuffersTab::LOGLFramebuffersTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLFramebuffersTab::impl_on_mount()
 {

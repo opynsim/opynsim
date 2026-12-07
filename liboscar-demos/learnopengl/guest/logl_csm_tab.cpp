@@ -19,10 +19,10 @@
 #include <liboscar/maths/matrix_functions.h>
 #include <liboscar/maths/quaternion_functions.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
 #include <liboscar/ui/panels/log_viewer_panel.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/utilities/assertions.h>
 
 #include <array>
@@ -231,13 +231,15 @@ namespace
     }
 }
 
-class osc::LOGLCSMTab::Impl final : public TabPrivate {
+class osc::LOGLCSMTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Guest/CSM"; }
 
     explicit Impl(LOGLCSMTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         // setup camera
         user_camera_.set_clipping_planes({0.1f, 10.0f});
 
@@ -382,7 +384,7 @@ osc::CStringView osc::LOGLCSMTab::id()
     return Impl::static_label();
 }
 osc::LOGLCSMTab::LOGLCSMTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLCSMTab::impl_on_mount()
 {

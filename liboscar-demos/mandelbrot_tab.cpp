@@ -12,8 +12,8 @@
 #include <liboscar/platform/events/event_type.h>
 #include <liboscar/platform/events/key_event.h>
 #include <liboscar/platform/events/mouse_event.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <limits>
 #include <memory>
@@ -31,13 +31,15 @@ namespace
     }
 }
 
-class osc::MandelbrotTab::Impl final : public TabPrivate {
+class osc::MandelbrotTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/Mandelbrot"; }
 
     explicit Impl(MandelbrotTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     bool on_event(Event& ev)
     {
@@ -96,7 +98,7 @@ CStringView osc::MandelbrotTab::id()
 }
 
 osc::MandelbrotTab::MandelbrotTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 bool osc::MandelbrotTab::impl_on_event(Event& e)
 {

@@ -11,9 +11,9 @@
 #include <liboscar/graphics/geometries/box_geometry.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/utilities/assertions.h>
 #include <liboscar/utilities/enum_helpers.h>
 
@@ -119,13 +119,15 @@ namespace
     }
 }
 
-class osc::LOGLCubemapsTab::Impl final : public TabPrivate {
+class osc::LOGLCubemapsTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/AdvancedOpenGL/Cubemaps"; }
 
     explicit Impl(LOGLCubemapsTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         for (CubeMaterial& cube_material : cube_materials_) {
             cube_material.material.set("uTexture", container_texture_);
             cube_material.material.set("uSkybox", cubemap_);
@@ -242,7 +244,7 @@ CStringView osc::LOGLCubemapsTab::id()
 }
 
 osc::LOGLCubemapsTab::LOGLCubemapsTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLCubemapsTab::impl_on_mount()
 {

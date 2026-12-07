@@ -7,9 +7,9 @@
 #include <liboscar/graphics/render_pass_config.h>
 #include <liboscar/graphics/shader.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 
@@ -28,13 +28,15 @@ namespace
     }
 }
 
-class osc::LOGLBasicLightingTab::Impl final : public TabPrivate {
+class osc::LOGLBasicLightingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/learnopengl/Lighting/BasicLighting"; }
 
     explicit Impl(LOGLBasicLightingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -124,7 +126,7 @@ CStringView osc::LOGLBasicLightingTab::id()
 }
 
 osc::LOGLBasicLightingTab::LOGLBasicLightingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLBasicLightingTab::impl_on_mount()
 {

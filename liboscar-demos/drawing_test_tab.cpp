@@ -3,22 +3,23 @@
 #include <liboscar/graphics/render_texture.h>
 #include <liboscar/maths/common_functions.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/utilities/assertions.h>
 
 #include <memory>
 
 using namespace osc;
 
-class osc::DrawingTestTab::Impl final : public TabPrivate {
+class osc::DrawingTestTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/DrawingTest"; }
 
     explicit Impl(DrawingTestTab& owner, Widget* parent) :
-
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     bool on_event(Event&) { return false; }
     void on_tick() {}
@@ -50,7 +51,7 @@ CStringView osc::DrawingTestTab::id()
     return Impl::static_label();
 }
 osc::DrawingTestTab::DrawingTestTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 bool osc::DrawingTestTab::impl_on_event(Event& e)
 {

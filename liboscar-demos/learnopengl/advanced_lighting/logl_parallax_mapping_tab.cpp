@@ -9,9 +9,9 @@
 #include <liboscar/graphics/render_queue.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 
@@ -60,7 +60,7 @@ namespace
     }
 }
 
-class osc::LOGLParallaxMappingTab::Impl final : public TabPrivate {
+class osc::LOGLParallaxMappingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -68,8 +68,10 @@ public:
     }
 
     explicit Impl(LOGLParallaxMappingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         quad_mesh_.recalculate_tangents();  // needed for parallax mapping
     }
 
@@ -145,7 +147,7 @@ CStringView osc::LOGLParallaxMappingTab::id()
 }
 
 osc::LOGLParallaxMappingTab::LOGLParallaxMappingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLParallaxMappingTab::impl_on_mount()
 {

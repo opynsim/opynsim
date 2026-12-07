@@ -9,9 +9,9 @@
 #include <liboscar/graphics/render_queue.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/resource_loader.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 
@@ -49,7 +49,7 @@ namespace
     }
 }
 
-class osc::LOGLFaceCullingTab::Impl final : public TabPrivate {
+class osc::LOGLFaceCullingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -57,8 +57,10 @@ public:
     }
 
     explicit Impl(LOGLFaceCullingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -122,7 +124,7 @@ CStringView osc::LOGLFaceCullingTab::id()
     return Impl::static_label();
 }
 osc::LOGLFaceCullingTab::LOGLFaceCullingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLFaceCullingTab::impl_on_mount()
 {

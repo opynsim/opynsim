@@ -12,9 +12,9 @@
 #include <liboscar/maths/matrix_functions.h>
 #include <liboscar/maths/quaternion_functions.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/mouse_capturing_camera.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <memory>
 #include <optional>
@@ -78,7 +78,7 @@ namespace
     }
 }
 
-class osc::LOGLShadowMappingTab::Impl final : public TabPrivate {
+class osc::LOGLShadowMappingTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label()
     {
@@ -86,8 +86,10 @@ public:
     }
 
     explicit Impl(LOGLShadowMappingTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
-    {}
+        WidgetPrivate{owner, parent}
+    {
+        set_name(static_label());
+    }
 
     void on_mount()
     {
@@ -213,7 +215,7 @@ CStringView osc::LOGLShadowMappingTab::id()
 }
 
 osc::LOGLShadowMappingTab::LOGLShadowMappingTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::LOGLShadowMappingTab::impl_on_mount()
 {

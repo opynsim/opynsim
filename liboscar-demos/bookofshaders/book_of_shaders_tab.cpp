@@ -9,8 +9,8 @@
 #include <liboscar/graphics/geometries/plane_geometry.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/app_clock.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 
 #include <chrono>
 #include <memory>
@@ -154,13 +154,15 @@ void main() {
     };
 }
 
-class osc::BookOfShadersTab::Impl final : public TabPrivate {
+class osc::BookOfShadersTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/bookofshaders/All"; }
 
     explicit Impl(BookOfShadersTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         camera_.set_projection(CameraProjection::Orthographic);
         camera_.set_clipping_planes({-1.0f, 1.0f});
         camera_.set_direction({0.0f, 0.0f, 1.0f});
@@ -221,7 +223,7 @@ CStringView osc::BookOfShadersTab::id()
 }
 
 osc::BookOfShadersTab::BookOfShadersTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::BookOfShadersTab::impl_on_draw()
 {

@@ -1,12 +1,10 @@
 #pragma once
 
-#include <liboscar/ui/tabs/tab.h>
+#include <liboscar/platform/widget.h>
 
 namespace osc
 {
-    class Widget;
-
-    class ImGuizmoDemoTab final : public Tab {
+    class ImGuizmoDemoTab final : public Widget {
     public:
         static CStringView id();
 

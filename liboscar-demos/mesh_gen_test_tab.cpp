@@ -20,8 +20,8 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/platform/app.h>
 #include <liboscar/platform/app_settings.h>
+#include <liboscar/platform/widget_private.h>
 #include <liboscar/ui/oscimgui.h>
-#include <liboscar/ui/tabs/tab_private.h>
 #include <liboscar/ui/widgets/camera_view_axes.h>
 #include <liboscar/ui/widgets/scene_viewer.h>
 
@@ -74,13 +74,15 @@ namespace
     }
 }
 
-class osc::MeshGenTestTab::Impl final : public TabPrivate {
+class osc::MeshGenTestTab::Impl final : public WidgetPrivate {
 public:
     static CStringView static_label() { return "oscar_demos/MeshGenTest"; }
 
     explicit Impl(MeshGenTestTab& owner, Widget* parent) :
-        TabPrivate{owner, parent, static_label()}
+        WidgetPrivate{owner, parent}
     {
+        set_name(static_label());
+
         camera_.set_vertical_field_of_view(35_deg);
         camera_controller_.radius = 5.0f;
         camera_controller_.update_camera(camera_);
@@ -162,7 +164,7 @@ CStringView osc::MeshGenTestTab::id()
 }
 
 osc::MeshGenTestTab::MeshGenTestTab(Widget* parent) :
-    Tab{std::make_unique<Impl>(*this, parent)}
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::MeshGenTestTab::impl_on_draw()
 {
