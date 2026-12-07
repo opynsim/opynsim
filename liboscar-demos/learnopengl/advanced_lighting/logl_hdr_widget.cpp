@@ -117,7 +117,7 @@ public:
 private:
     void draw_3d_scene_to_hdr_texture()
     {
-        // reformat intermediate HDR texture to match tab dimensions etc.
+        // reformat intermediate HDR texture to match widget dimensions etc.
         {
             const Vector2 workspace_dimensions = ui::get_main_window_workspace_dimensions();
             const float device_pixel_ratio = App::get().main_window_device_pixel_ratio();
