@@ -1,6 +1,7 @@
 #pragma once
 
 #include <liboscar/platform/widget.h>
+#include <liboscar/utilities/c_string_view.h>
 
 namespace osc
 {
@@ -8,7 +9,9 @@ namespace osc
     //       string that users can "Find+Replace" to make their own screen impl
     class CookiecutterScreen final : public Widget {
     public:
-        explicit CookiecutterScreen();
+        static CStringView id();
+
+        explicit CookiecutterScreen(Widget*);
 
     private:
         void impl_on_mount() override;

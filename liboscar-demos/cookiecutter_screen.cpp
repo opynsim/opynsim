@@ -1,19 +1,18 @@
 #include "cookiecutter_screen.h"
 
-#include <liboscar/platform/app.h>
 #include <liboscar/platform/widget_private.h>
-#include <liboscar/platform/events/event.h>
-#include <liboscar/platform/events/event_type.h>
 #include <liboscar/ui/oscimgui.h>
 
 #include <memory>
 
 class osc::CookiecutterScreen::Impl final : public WidgetPrivate {
 public:
-    explicit Impl(CookiecutterScreen& owner) :
-        WidgetPrivate{owner, nullptr}
+    static CStringView static_label() { return "oscar_demos/Cookiecutter"; }
+
+    explicit Impl(CookiecutterScreen& owner, Widget* parent) :
+        WidgetPrivate{owner, parent}
     {
-        set_name("CookiecutterScreen");
+        set_name(static_label());
     }
 
     void on_mount()
@@ -28,18 +27,7 @@ public:
         // screen (e.g. because the app is quitting, or transitioning to some other screen)
     }
 
-    bool on_event(Event& e)
-    {
-        if (e.type() == EventType::Quit) {
-            // the app received a quit request from the operating system (e.g. because the
-            // user clicked the X, or Alt+F4, etc.)
-            App::upd().request_quit();
-            return true;
-        } else if (ui_context_.on_event(e)) {
-            return true;  // an element in the 2D UI handled this event
-        }
-        return false;  // nothing handled the event
-    }
+    bool on_event(Event&) { return false; }
 
     void on_tick()
     {
@@ -52,29 +40,25 @@ public:
     void on_draw()
     {
         // called once per frame. Code in here should use drawing primitives, `Graphics`,
-        // `ui`, etc. to draw things into the screen. The application does not clear the
-        // screen buffer between frames (it's assumed that your code does this when it needs
-        // to)
-
-        ui_context_.on_start_new_frame();  // prepare the 2D UI for drawing a new frame
-
-        App::upd().main_window_clear();  // set app window bg color
+        // `ui`, etc. to draw things into the screen.
 
         ui::begin_panel("cookiecutter panel");
         ui::draw_text("hello world");
         ui::draw_checkbox("checkbox_state", &checkbox_state_);
         ui::end_panel();
-
-        ui_context_.render();  // render the 2D UI's drawing to the screen
     }
 
 private:
-    ui::Context ui_context_{App::upd()};
     bool checkbox_state_ = false;
 };
 
-osc::CookiecutterScreen::CookiecutterScreen() :
-    Widget{std::make_unique<Impl>(*this)}
+osc::CStringView osc::CookiecutterScreen::id()
+{
+    return Impl::static_label();
+}
+
+osc::CookiecutterScreen::CookiecutterScreen(Widget* parent) :
+    Widget{std::make_unique<Impl>(*this, parent)}
 {}
 void osc::CookiecutterScreen::impl_on_mount()
 {
