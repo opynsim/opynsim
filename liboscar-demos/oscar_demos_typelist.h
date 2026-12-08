@@ -28,7 +28,6 @@
 #include <liboscar-demos/learnopengl/pbr/logl_pbr_specular_irradiance_widget.h>
 #include <liboscar-demos/learnopengl/pbr/logl_pbr_specular_irradiance_textured_widget.h>
 
-#include <liboscar-demos/cookiecutter_screen.h>
 #include <liboscar-demos/custom_widgets_widget.h>
 #include <liboscar-demos/drawing_test_widget.h>
 #include <liboscar-demos/frustum_culling_widget.h>
@@ -78,7 +77,6 @@ namespace osc
         LOGLPBRSpecularIrradianceWidget,
         LOGLPBRSpecularIrradianceTexturedWidget,
 
-        CookiecutterScreen,
         CustomWidgetsWidget,
         DrawingTestWidget,
         FrustumCullingWidget,
