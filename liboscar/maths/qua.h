@@ -8,8 +8,11 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/utilities/hash_helpers.h>
 
+#include <algorithm>
 #include <cstddef>
+#include <format>
 #include <ostream>
+#include <string_view>
 #include <tuple>
 #include <utility>
 
