@@ -15,6 +15,9 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `Smith2018ContactMesh`. Turns out, some of you are using them (#69)!
 - C++: `Qua` and `Matrix` now support `std::format`, so they work with
   `std::print` and `log_*` (#21).
+- Packaging scripts were added to package the documentation as `opynsim-$VERSION-docs.tar.xz` (#9).
+- Packaging scripts were added that package the entire Linux platform (osc, libopynsim, libosim, Python bindings, etc.) as
+  `opynsim-$VERSION-linux-amd64.tar.xz`, mostly for development. 
 
 ## [0.9.0] - 2026/11/19
 

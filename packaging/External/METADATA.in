@@ -1,5 +1,5 @@
 Metadata-Version: 2.3
-Name: @PROJECT_NAME@
+Name: @CPACK_OPYN_PROJECT_NAME@
 Version: @OPYN_WHEEL_VERSION@
 Summary: Musculoskeletal Modelling Simplified
 Project-URL: Source Code, https://github.com/opynsim/opynsim

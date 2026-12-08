@@ -2,7 +2,7 @@
 if(CPACK_WHEEL_DEBUG)
     include(CMakePrintHelpers)
     cmake_print_variables(CPACK_TEMPORARY_DIRECTORY)
-    cmake_print_variables(CPACK_WHEEL_PYTHON_EXECUTABLE)
+    cmake_print_variables(CPACK_WHEEL_PYTHON)
     cmake_print_variables(CPACK_TOPLEVEL_DIRECTORY)
     cmake_print_variables(CPACK_PACKAGE_DIRECTORY)
     cmake_print_variables(CPACK_PACKAGE_FILE_NAME)

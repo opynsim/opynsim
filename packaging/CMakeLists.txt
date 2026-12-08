@@ -1,29 +1,47 @@
-# Python binding packaging
-#
-# Package the python bindings into a standalone PyPi-compatible wheel
+include(CPackComponent)  # `cpack_*`
+
+# Set standard (shared) CPack variables
+set(CPACK_PACKAGE_NAME                "opynsim")
+set(CPACK_PACKAGE_VENDOR              "The OPynSim project maintainers")
+set(CPACK_PACKAGE_CONTACT             "Adam Kewley <contact@adamkewley.com>")
+set(CPACK_PACKAGE_HOMEPAGE_URL        "https://www.opynsim.eu")
+set(CPACK_PACKAGE_DESCRIPTION         "Python-Native Musculoskeletal Modelling")
+
+# Set custom (forwarded) CPack variables that are forwarded to `CPackOptions.cmake`
+set(CPACK_OPYN_PROJECT_NAME             "${PROJECT_NAME}")
+set(CPACK_OPYN_PROJECT_VERSION          "${PROJECT_VERSION}")
+set(CPACK_OPYN_PROJECT_SOURCE_DIR       "${PROJECT_SOURCE_DIR}")
+set(CPACK_OPYN_CMAKE_OSX_ARCHITECTURES  "${CMAKE_OSX_ARCHITECTURES}")
+set(CPACK_OPYN_CMAKE_SYSTEM_PROCESSOR   "${CMAKE_SYSTEM_PROCESSOR}")
+set(CPACK_OPYN_BUILD_PYTHON_BINDINGS    "${OPYN_BUILD_PYTHON_BINDINGS}")
+set(CPACK_OPYN_BUILD_DOCS               "${OPYN_BUILD_DOCS}")
+set(CPACK_OPYN_CMAKE_CURRENT_BINARY_DIR "${CMAKE_CURRENT_BINARY_DIR}")
 if(OPYN_BUILD_PYTHON_BINDINGS)
+    # CPACK_OPYN_PYTHON_INTERPRETER_TAG
+    #
+    # Read from the `OPYN_PYTHON_INTERPRETER_TAG` property on OPynSim's native module.
+    get_target_property(CPACK_OPYN_PYTHON_INTERPRETER_TAG _core OPYN_PYTHON_INTERPRETER_TAG)
+    if(CPACK_OPYN_PYTHON_INTERPRETER_TAG STREQUAL "CPACK_OPYN_PYTHON_INTERPRETER_TAG-NOTFOUND")
+        message(FATAL_ERROR "OPYN_PYTHON_INTERPRETER_TAG property not set on _core (${CPACK_OPYN_PYTHON_INTERPRETER_TAG})")
+    endif()
 
-    # Useful for test.pypi.org (e.g. version.dev{1,2,3})
-    set(OPYN_WHEEL_VERSION ${PROJECT_VERSION})
+    # CPACK_OPYN_PYTHON_ABI_TAG
+    #
+    # Read from the `OPYN_PYTHON_ABI_TAG` property on OPynSim's native module.
+    get_target_property(CPACK_OPYN_PYTHON_ABI_TAG _core OPYN_PYTHON_ABI_TAG)
+    if(CPACK_OPYN_PYTHON_ABI_TAG STREQUAL "CPACK_OPYN_PYTHON_ABI_TAG-NOTFOUND")
+        message(FATAL_ERROR "OPYN_PYTHON_ABI_TAG property not set on _core (${CPACK_OPYN_PYTHON_ABI_TAG})")
+    endif()
 
-    # Find Python
+    # CPACK_OPYN_PYTHON_EXECUTABLE
     find_package(Python REQUIRED COMPONENTS Interpreter)
+    set(CPACK_OPYN_PYTHON_EXECUTABLE "${Python_EXECUTABLE}")
 
-    # Get `OPYN_PYTHON_INTERPRETER_TAG` from the native module
-    get_target_property(_opyn_python_interpreter_tag _core OPYN_PYTHON_INTERPRETER_TAG)
-    if(_opyn_python_interpreter_tag STREQUAL "_opyn_python_interpreter_tag-NOTFOUND")
-        message(FATAL_ERROR "OPYN_PYTHON_INTERPRETER_TAG property not set on _core (${_opyn_python_interpreter_tag})")
-    endif()
 
-    # Get `OPYN_PYTHON_ABI_TAG` from the native module
-    get_target_property(_opyn_python_abi_tag _core OPYN_PYTHON_ABI_TAG)
-    if(_opyn_python_abi_tag STREQUAL "_opyn_python_abi_tag-NOTFOUND")
-        message(FATAL_ERROR "OPYN_PYTHON_ABI_TAG property not set on _core (${_opyn_python_abi_tag})")
-    endif()
-
-    # Get `_opyn_python_platform_tag` from Python itself or calculate it
-    # for macOS (because macOS is more common for cross-compilation, or
-    # different target OS versions, etc.).
+    # CPACK_OPYN_PYTHON_PLATFORM_TAG
+    #
+    # Set from Python itself or calculated for macOS (because macOS is more common for
+    # cross-compilation, or different target OS versions, etc.).
     if(APPLE)
         if(CMAKE_OSX_ARCHITECTURES MATCHES "arm64")
             set(_mac_arch "arm64")
@@ -46,7 +64,10 @@ if(OPYN_BUILD_PYTHON_BINDINGS)
         endif()
         string(REPLACE "." "_" _mac_target_underscored "${_mac_target}")
 
-        set(_opyn_python_platform_tag "macosx_${_mac_target_underscored}_${_mac_arch}")
+        set(CPACK_OPYN_PYTHON_PLATFORM_TAG "macosx_${_mac_target_underscored}_${_mac_arch}")
+        unset(_mac_target_underscored)
+        unset(_mac_target)
+        unset(_mac_arch)
     else()
         # Windows/Linux/other - get it from Python
         execute_process(
@@ -58,70 +79,69 @@ try:
 except StopIteration:
     print(next(sys_tags()).platform)
 "
-            OUTPUT_VARIABLE _opyn_python_platform_tag
+            OUTPUT_VARIABLE CPACK_OPYN_PYTHON_PLATFORM_TAG
             OUTPUT_STRIP_TRAILING_WHITESPACE
             ERROR_VARIABLE PY_ERR
             RESULT_VARIABLE PY_RESULT
         )
         if(NOT PY_RESULT EQUAL 0)
             message(FATAL_ERROR
-                    "Failed to query Python platform with ${Python_EXECUTABLE}:\n"
-                    "Exit code: ${PY_RESULT}\n"
-                    "Error output:\n${PY_ERR}"
+                "Failed to query Python platform with ${Python_EXECUTABLE}:\n"
+                "Exit code: ${PY_RESULT}\n"
+                "Error output:\n${PY_ERR}"
             )
         endif()
         unset(PY_ERR)
         unset(PY_RESULT)
     endif()
-
-    # Calculate wheel tag/filename that's suitable for the native module
-    set(OPYN_WHEEL_TAG "${_opyn_python_interpreter_tag}-${_opyn_python_abi_tag}-${_opyn_python_platform_tag}")
-    set(OPYN_WHEEL_FILENAME "${PROJECT_NAME}-${OPYN_WHEEL_VERSION}-${OPYN_WHEEL_TAG}.whl")
-
-    # Calculate OS-specific fields in the package METADATA
-    if(WIN32)
-        set(OPYN_METADATA_PLATFORM "Windows")
-        set(OPYN_METADATA_OS_CLASSIFIER "Operating System :: Microsoft :: Windows")
-    elseif(UNIX AND NOT APPLE)
-        set(OPYN_METADATA_PLATFORM "Linux")
-        set(OPYN_METADATA_OS_CLASSIFIER "Operating System :: POSIX :: Linux")
-    elseif(APPLE)
-        set(OPYN_METADATA_PLATFORM "macOS")
-        set(OPYN_METADATA_OS_CLASSIFIER "Operating System :: MacOS :: MacOS X")
-    else()
-        message(FATAL_ERROR "unsupported platform - review this code")
-    endif()
-
-    # Generate `METADATA` and `WHEEL` files so that `PackageWheel.cmake` can copy them
-    # into `.dist-info`
-    configure_file(METADATA.in ${CMAKE_CURRENT_BINARY_DIR}/generated/METADATA @ONLY)
-    configure_file(WHEEL.in    ${CMAKE_CURRENT_BINARY_DIR}/generated/WHEEL @ONLY)
-
-    # Setup CPack to generate a wheel
-    set(CPACK_GENERATOR External)
-    set(CPACK_EXTERNAL_PACKAGE "wheel")
-    set(CPACK_EXTERNAL_PACKAGE_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/PackageWheel.cmake")
-    set(CPACK_EXTERNAL_ENABLE_STAGING YES)
-    set(CPACK_EXTERNAL_PACKAGE_DEPENDS _core)
-    set(CPACK_PACKAGE_FILE_NAME "${OPYN_WHEEL_FILENAME}")
-    set(CPACK_COMPONENT_INSTALL ON)
-
-    set(CPACK_WHEEL_PACKAGING_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-    set(CPACK_WHEEL_METADATA_FILE "${CMAKE_CURRENT_BINARY_DIR}/generated/METADATA")
-    set(CPACK_WHEEL_WHEEL_FILE "${CMAKE_CURRENT_BINARY_DIR}/generated/WHEEL")
-    set(CPACK_WHEEL_NAME "${PROJECT_NAME}")
-    set(CPACK_WHEEL_VERSION "${OPYN_WHEEL_VERSION}")
-    set(CPACK_WHEEL_TAG "${OPYN_WHEEL_TAG}")
-    set(CPACK_WHEEL_PYTHON "${Python_EXECUTABLE}")
-    set(CPACK_WHEEL_DEBUG OFF)
-
-    unset(OPYN_METADATA_OS_CLASSIFIER)
-    unset(OPYN_METADATA_PLATFORM)
-    unset(OPYN_WHEEL_FILENAME)
-    unset(OPYN_WHEEL_TAG)
-    unset(_opyn_python_platform_tag)
-    unset(_opyn_python_abi_tag)
-    unset(_opyn_python_interpreter_tag)
 endif()
 
+# Declare components and their grouping, so that `ONE_PER_GROUP` works as expected.
+set(CPACK_COMPONENTS_ALL
+    "opynsim_cpp"
+    "opensimcreator_cpp"
+    "osim_cpp"
+    "opensimcreator_exe"
+)
+if(OPYN_BUILD_DOCS)
+    list(APPEND CPACK_COMPONENTS_ALL "opynsim_docs")
+endif()
+if(OPYN_BUILD_PYTHON_BINDINGS)
+    list(APPEND CPACK_COMPONENTS_ALL "opynsim_python")
+endif()
+if(TRUE)
+    cpack_add_component_group(Everything
+        DISPLAY_NAME "OPynSim (Everything)"
+        DESCRIPTION  "All runtime components in OPynSim"
+        EXPANDED
+    )
+    cpack_add_component("opynsim_cpp" GROUP Everything)
+    cpack_add_component("opensimcreator_cpp" GROUP Everything)
+    cpack_add_component("osim_cpp" GROUP Everything)
+    cpack_add_component("opensimcreator_exe" GROUP Everything)
+    if(OPYN_BUILD_PYTHON_BINDINGS)
+        cpack_add_component("opynsim_python" GROUP Everything)
+    endif()
+endif()
+if(OPYN_BUILD_DOCS)
+    cpack_add_component_group(Documentation
+        DISPLAY_NAME "OPynSim Documentation"
+        DESCRIPTION  "Documentation files (web-based)"
+        EXPANDED
+    )
+    cpack_add_component("opynsim_docs" GROUP Documentation)
+endif()
+
+# Figure out `CPACK_GENERATOR` defaults.
+if(UNIX AND NOT APPLE)
+    set(CPACK_GENERATOR "TXZ")  # Linux packages the whole platform, plus docs, in a txz - handy for devs
+endif()
+if(OPYN_BUILD_PYTHON_BINDINGS)
+    list(APPEND CPACK_GENERATOR "External")  # Wheels (.whl) are built via an `External` generator.
+endif()
+
+# Specify top-level `CPackOptions.cmake` script that `CPack` should use at package-time.
+set(CPACK_PROJECT_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/CPackOptions.cmake")
+
+# Include CPack (uses `CPACK_PROJECT_CONFIG_FILE`).
 include(CPack)
