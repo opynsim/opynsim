@@ -102,3 +102,9 @@ jobs:
           name: opynsim-linux-amd64-everything
           path: build/Release-Linux-amd64/*-linux-amd64.tar.xz
           if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opynsim-linux-amd64-src
+          path: build/Release-Linux-amd64/*-src.tar.xz
+          if-no-files-found: error

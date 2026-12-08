@@ -18,6 +18,8 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Packaging scripts were added to package the documentation as `opynsim-$VERSION-docs.tar.xz` (#9).
 - Packaging scripts were added that package the entire Linux platform (osc, libopynsim, libosim, Python bindings, etc.) as
   `opynsim-$VERSION-linux-amd64.tar.xz`, mostly for development. 
+- The Linux release build now also bundles OPynSim's source code as
+  `opynsim-$VERSION-src.tar.xz` (#6).
 
 ## [0.9.0] - 2026/11/19
 

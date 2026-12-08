@@ -258,6 +258,11 @@
             "configurePreset": "Release-Linux-amd64"
         },
         {
+            "name": "Release-Linux-amd64-src",
+            "configurePreset": "Release-Linux-amd64",
+            "configFile": "CPackSourceConfig.cmake"
+        },
+        {
             "name": "Release-Windows-amd64",
             "configurePreset": "Release-Windows-amd64"
         },
@@ -289,7 +294,8 @@
                 { "type": "configure", "name": "Release-Linux-amd64" },
                 { "type": "build", "name": "Release-Linux-amd64" },
                 { "type": "test", "name": "Release-Linux-amd64" },
-                { "type": "package", "name": "Release-Linux-amd64" }
+                { "type": "package", "name": "Release-Linux-amd64" },
+                { "type": "package", "name": "Release-Linux-amd64-src" }
             ]
         },
         {
