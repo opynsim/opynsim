@@ -8,10 +8,11 @@
 #include <liboscar/maths/vector.h>
 #include <liboscar/utilities/hash_helpers.h>
 
+#include <algorithm>
 #include <cstddef>
+#include <format>
 #include <ostream>
-#include <sstream>
-#include <string>
+#include <string_view>
 #include <tuple>
 #include <utility>
 
@@ -264,43 +265,35 @@ namespace osc
     }
 
     template<typename T>
-    std::ostream& operator<<(std::ostream& o, const Qua<T>& v)
+    std::ostream& operator<<(std::ostream& o, const Qua<T>& q)
     {
-        return o << "Quaternion(" << v.w << ", " << v.x << ", " << v.y << ", " << v.z << ')';
-    }
-
-    template<typename T>
-    std::string to_string(const Qua<T>& v)
-    {
-        std::stringstream ss;
-        ss << v;
-        return std::move(ss).str();
+        return o << std::format("{}", q);
     }
 
     // when handled as a tuple-like object, a `Quaternion` decomposes into its elements
 
     template<size_t I, typename T>
-    constexpr const T& get(const Qua<T>& v)
+    constexpr const T& get(const Qua<T>& q)
     {
-        return v[I];
+        return q[I];
     }
 
     template<size_t I, typename T>
-    constexpr T& get(Qua<T>& v)
+    constexpr T& get(Qua<T>& q)
     {
-        return v[I];
+        return q[I];
     }
 
     template<size_t I, typename T>
-    constexpr T&& get(Qua<T>&& v)
+    constexpr T&& get(Qua<T>&& q)
     {
-        return std::move(v[I]);
+        return std::move(q[I]);
     }
 
     template<size_t I, typename T>
-    constexpr const T&& get(const Qua<T>&& v)
+    constexpr const T&& get(const Qua<T>&& q)
     {
-        return std::move(v[I]);
+        return std::move(q[I]);
     }
 }
 
@@ -312,4 +305,33 @@ struct std::tuple_size<osc::Qua<T>> {
 template<size_t I, typename T>
 struct std::tuple_element<I, osc::Qua<T>> {
     using type = T;
+};
+
+// A `std::formatter` that pretty-prints the `Qua`. The format string applies to
+// each element of the `Qua`.
+template<typename T>
+struct std::formatter<osc::Qua<T>> {
+    template<class ParseCtx>
+    constexpr typename ParseCtx::iterator parse(ParseCtx& ctx)
+    {
+        return inner_.parse(ctx);
+    }
+
+    template<class FmtCtx>
+    typename FmtCtx::iterator format(const osc::Qua<T>& q, FmtCtx& ctx) const
+    {
+        auto it = std::ranges::copy(std::string_view{"Quaternion("}, ctx.out()).out;
+        std::string_view delimiter;
+        for (const auto& el : q) {
+            it = std::ranges::copy(delimiter, it).out;
+            ctx.advance_to(it);
+            it = inner_.format(el, ctx);
+            delimiter = ", ";
+        }
+        *it++ = ')';
+        return it;
+    }
+
+private:
+    std::formatter<T> inner_;
 };

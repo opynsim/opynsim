@@ -13,6 +13,8 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `opynsim_docs` `COMPONENT` (#9).
 - OSC: Re-added support for `Smith2018ArticularContactForce` and
   `Smith2018ContactMesh`. Turns out, some of you are using them (#69)!
+- C++: `Qua` and `Matrix` now support `std::format`, so they work with
+  `std::print` and `log_*` (#21).
 
 ## [0.9.0] - 2026/11/19
 
