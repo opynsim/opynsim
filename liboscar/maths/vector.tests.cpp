@@ -384,3 +384,10 @@ TEST(Vector, uses_formatting_string_correctly)
     ASSERT_EQ(
         std::format("{:.2f}", Vector3d{1.337123, -2.89123, 50.1234}), "Vector(1.34, -2.89, 50.12)");
 }
+
+TEST(Vector, formats_padded_string_correctly)
+{
+    ASSERT_EQ(
+        std::format("{:>6.1f}", Vector3(1.337123, -2.89123, 50.1234)),
+        "Vector(   1.3,   -2.9,   50.1)");
+}

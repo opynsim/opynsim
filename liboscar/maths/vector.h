@@ -633,12 +633,12 @@ struct std::formatter<osc::Vector<T, N>> {
     typename FmtCtx::iterator format(const osc::Vector<T, N>& v, FmtCtx& ctx) const
     {
         auto it = std::ranges::copy(std::string_view{"Vector("}, ctx.out()).out;
-        std::string_view delimeter;
+        std::string_view delimiter;
         for (const auto& el : v) {
-            it = std::ranges::copy(delimeter, it).out;
+            it = std::ranges::copy(delimiter, it).out;
             ctx.advance_to(it);
             it = inner_.format(el, ctx);
-            delimeter = ", ";
+            delimiter = ", ";
         }
         *it++ = ')';
         return it;
