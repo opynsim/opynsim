@@ -1,4 +1,5 @@
-find_package(Doxygen)  # Optional: builds C++ documentation
+find_package(Doxygen)    # Optional: builds C++ documentation
+include(GNUInstallDirs)  # `CMAKE_INSTALL_LIBDIR`, `CMAKE_INSTALL_INCLUDEDIR`
 
 set(OPYN_SPHINX_OUTPUT_DIR  "${CMAKE_CURRENT_BINARY_DIR}/html")
 set(OPYN_DOXYGEN_OUTPUT_DIR "${OPYN_SPHINX_OUTPUT_DIR}/doxygen")
@@ -61,3 +62,10 @@ if(${Doxygen_FOUND})
     add_dependencies(opynsim_docs           opynsim_doxygen_docs)
     add_dependencies(opynsim_docs_autobuild opynsim_doxygen_docs)
 endif()
+
+# Install built documentation into the installation's data directory.
+install(
+    DIRECTORY "${OPYN_SPHINX_OUTPUT_DIR}/"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/doc/opynsim"
+    COMPONENT opynsim_docs
+)
