@@ -2,7 +2,7 @@
 
 > Implements https://learnopengl.com/ tutorials via the `oscar` API
 
-This project provides `osc::Tab` implementations of many of the tutorials from
+This project provides `osc::Widget` implementations of many of the tutorials from
 https://learnopengl.com/ . The itent of this code is to:
 
 - Enable verifying that the `oscar` graphics API is capable of rendering

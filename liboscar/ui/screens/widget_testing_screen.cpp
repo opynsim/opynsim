@@ -15,7 +15,7 @@ public:
         widget_{std::move(widget)}
     {
         widget_->set_parent(this->owner());
-        set_name("TabTestingScreen");
+        set_name("WidgetTestingScreen");
     }
 
     void on_mount()
