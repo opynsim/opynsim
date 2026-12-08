@@ -388,6 +388,6 @@ TEST(Vector, uses_formatting_string_correctly)
 TEST(Vector, formats_padded_string_correctly)
 {
     ASSERT_EQ(
-        std::format("{:>6.1f}", Vector3{1.337123, -2.89123, 50.1234}),
+        std::format("{:>6.1f}", Vector3{1.337123f, -2.89123f, 50.1234f}),
         "Vector(   1.3,   -2.9,   50.1)");
 }

@@ -14,7 +14,7 @@ TEST(Matrix, can_be_written_to_a_std_ostream)
 
     // Matrix is column-major: each line below is one *column*.
     // Element values are `<row><column>`, e.g. `21` is row 2, column 1.
-    constexpr Matrix3x3 m{
+    constexpr Matrix3x3i m{
         11, 21, 31,
         12, 22, 32,
         13, 23, 33,
@@ -58,9 +58,9 @@ TEST(Matrix, uses_formatting_string_correctly)
 TEST(Matrix, formats_padded_string_correctly)
 {
     constexpr Matrix3x3 m{
-        0.123, 1.234, 2.345,
-        3.456, 4.567, 5.678,
-        6.789, 7.890, 8.901
+        0.123f, 1.234f, 2.345f,
+        3.456f, 4.567f, 5.678f,
+        6.789f, 7.890f, 8.901f
     };
     ASSERT_EQ(
         std::format("{:>6.1f}", m),
@@ -71,7 +71,7 @@ TEST(Matrix, formats_padded_string_correctly)
 
 TEST(Matrix, can_format_a_4x4_matrix)
 {
-    constexpr Matrix4x4 m{
+    constexpr Matrix4x4i m{
         11, 21, 31, 41,
         12, 22, 32, 42,
         13, 23, 33, 43,

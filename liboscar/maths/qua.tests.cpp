@@ -29,6 +29,6 @@ TEST(Qua, uses_formatting_string_correctly)
 TEST(Qua, formats_padded_string_correctly)
 {
     ASSERT_EQ(
-        std::format("{:>6.1f}", Qua<float>::wxyz(1.337123, -2.89123, 50.1234, 0.005)),
+        std::format("{:>6.1f}", Qua<float>::wxyz(1.337123f, -2.89123f, 50.1234f, 0.005f)),
         "Quaternion(   1.3,   -2.9,   50.1,    0.0)");
 }
