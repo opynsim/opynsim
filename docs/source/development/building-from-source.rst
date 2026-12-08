@@ -62,8 +62,10 @@ to implement configurations. These presets are available:
   errors, ❌ ABI checks.
 - ``ErrorCheck-LibASAN`` (Linux only): Same as ``ErrorCheck``, but compiled with ``libASAN``
   for additional runtime correctness checks.
-- ``Release-$OS-$ARCH`` (e.g. ``Release-Windows-amd64``): Preset used by software releases. ✅ Debug
-  symbols (stripped by ``CPack``), ❌ assertions, ✅ Sphinx, ❌ linters, ❌ libASAN, ✅ optimization, ✅ warnings as errors, ✅ ABI checks.
+- ``Release-$OS-$ARCH`` (e.g. ``Release-Windows-amd64``): Preset used by software releases. ❌ Debug
+  symbols, ❌ assertions, ✅ Sphinx, ❌ linters, ❌ libASAN, ✅ optimization, ✅ warnings as errors, ✅ ABI checks.
+- ``Release-Debug-$OS-$ARCH`` (e.g. ``Release-Debug-Windows-amd64``): Preset used to debug releases. ✅ Debug
+  symbols, ❌ assertions, ✅ Sphinx, ❌ linters, ❌ libASAN, ✅ optimization, ✅ warnings as errors, ✅ ABI checks.
 
 Alternatively, you may also choose to not use presets at all, or override parts of a preset. This is also
 possible, but it's your responsibility to set the appropriate cmake cache variables. Read
