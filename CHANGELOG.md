@@ -9,7 +9,10 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - All dependencies were updated: OpenBLAS, v0.3.34; ImGui, v1.92; ImPlot, v1.1;
   googletest, v1.18.0; mdspan, v5.3.0; stb, 6b5799b; tomlplusplus, v3.5.1;
   unordered_dense, v5.3.3 (#62).
-- OPynSim's documentation build is now `install`ed as part of the `opynsim_docs` `COMPONENT` (#9).
+- OPynSim's documentation build is now `install`ed as part of the
+  `opynsim_docs` `COMPONENT` (#9).
+- OSC: Re-added support for `Smith2018ArticularContactForce` and
+  `Smith2018ContactMesh`. Turns out, some of you are using them (#69)!
 
 ## [0.9.0] - 2026/11/19
 
