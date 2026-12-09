@@ -12,9 +12,57 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <filesystem>
+#include <sstream>
+#include <string>
+#include <vector>
 
 using namespace osc;
+
+namespace
+{
+    // A 2x2 image:
+    // - red, green on the top row
+    // - blue, white on the bottom row
+    std::filesystem::path rgbw_png_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.png";
+    }
+
+    std::filesystem::path rgbw_jpeg_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.jpeg";
+    }
+
+    // Oscar currently stores rows bottom-to-top, so `pixels()[0]` is the bottom-left
+    // pixel. This is expected to flip in #65 (PR 1).
+    const std::array<Color, 4>& expected_rgbw_pixels()
+    {
+        static constexpr std::array s_pixels = {
+            Color::blue(), Color::white(),  // bottom row
+            Color::red(),  Color::green(),  // top row
+        };
+        return s_pixels;
+    }
+
+    void assert_color_near(const Color& actual, const Color& expected, const float tolerance)
+    {
+        const float tol = tolerance / 255.0f;
+        for (size_t i = 0; i < 4; ++i) {
+            ASSERT_NEAR(actual[i], expected[i], tol) << "component " << i;
+        }
+    }
+
+    void assert_pixels_near(const std::vector<Color>& actual, const std::vector<Color>& expected, float const tolerance)
+    {
+        ASSERT_EQ(actual.size(), expected.size());
+        for (size_t i = 0; i < actual.size(); ++i) {
+            SCOPED_TRACE("pixel " + std::to_string(i));
+            assert_color_near(actual[i], expected[i], tolerance);
+        }
+    }
+}
 
 TEST(Image, read_into_texture_respects_sRGB_color_space)
 {
@@ -128,4 +176,70 @@ TEST(JPEG, write_is_compatible_with_reader)
                 0.01f));
         }
     }
+}
+
+TEST(Image, read_into_texture_loads_rgbw_png_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+    const std::vector<Color> pixels = texture.pixels();
+    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
+    for (size_t i = 0; i < pixels.size(); ++i) {
+        ASSERT_EQ(pixels[i], expected_rgbw_pixels()[i]) << "pixel " << i;
+    }
+}
+
+TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_jpeg_path()}, ColorSpace::sRGB);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+    const std::vector<Color> pixels = texture.pixels();
+    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
+    for (size_t i = 0; i < pixels.size(); ++i) {
+        SCOPED_TRACE("pixel " + std::to_string(i));
+
+        // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
+        assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
+    }
+}
+
+TEST(PNG, write_produces_same_row_order_as_externally_created_png)
+{
+    // The `read_into_texture_loads_rgbw_png_*` test pins the reader to an externally
+    // created file. This test then pins the writer to the reader, so a flip that is
+    // removed from only one of them is caught (a plain write/read round trip
+    // can't catch a flip that is removed from both).
+    const Texture2D reference =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    std::ostringstream written_stream;
+    PNG::write(written_stream, reference);
+    std::istringstream input_stream{written_stream.str()};
+    const Texture2D reparsed =
+        Image::read_into_texture(input_stream, "written.png", ColorSpace::sRGB);
+
+    ASSERT_EQ(reparsed.pixel_dimensions(), reference.pixel_dimensions());
+    ASSERT_EQ(reparsed.pixels(), reference.pixels());
+}
+
+TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
+{
+    // See `PNG.write_produces_same_row_order_as_externally_created_png`.
+    const Texture2D reference =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    std::ostringstream written_stream;
+    JPEG::write(written_stream, reference, 1.0f);
+    std::istringstream input_stream{written_stream.str()};
+    const Texture2D reparsed =
+        Image::read_into_texture(input_stream, "written.jpeg", ColorSpace::sRGB);
+
+    ASSERT_EQ(reparsed.pixel_dimensions(), reference.pixel_dimensions());
+
+    // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
+    assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f);
 }

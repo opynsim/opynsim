@@ -23,6 +23,16 @@ using namespace opyn;
 
 namespace rgs = std::ranges;
 
+namespace
+{
+    void assert_color_near(const osc::Color& actual, const osc::Color& expected, const float tolerance)
+    {
+        const float tol = tolerance / 255.0f;
+        for (size_t i = 0; i < 4; ++i) {
+            ASSERT_NEAR(actual[i], expected[i], tol) << "component " << i;
+        }
+    }
+}
 TEST(opynsim, read_osim_throws_if_file_doesnt_exist)
 {
     opyn::init();
@@ -596,4 +606,43 @@ TEST(opynsim, read_jpg_alias_also_works)
     ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(1, 1));
     ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);
     ASSERT_EQ(jpeg.pixels().front(), osc::Color::white());
+}
+
+TEST(opynsim, read_png_reads_rgbw_file_in_correct_order)
+{
+    opyn::init();
+
+    const osc::Texture2D png =
+        read_png(opynsim_tests_resources_directory() / "Documents/rgbw.png");
+
+    ASSERT_EQ(png.pixel_dimensions(), osc::Vector2i(2, 2));
+    ASSERT_EQ(png.texture_format(), osc::TextureFormat::RGB24);
+
+    // Oscar currently stores rows bottom-to-top, so pixels()[0] is the bottom-left
+    // pixel. This is expected to flip in #65 (PR 1).
+    ASSERT_EQ(png.pixels()[0], osc::Color::blue());
+    ASSERT_EQ(png.pixels()[1], osc::Color::white());
+    ASSERT_EQ(png.pixels()[2], osc::Color::red());
+    ASSERT_EQ(png.pixels()[3], osc::Color::green());
+}
+
+TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
+{
+    opyn::init();
+
+    const osc::Texture2D jpeg =
+        read_jpeg(opynsim_tests_resources_directory() / "Documents/rgbw.jpeg");
+
+    ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(2, 2));
+    ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);
+
+    // Same as the Python tests' atol=2
+    constexpr float tolerance = 2.0f;
+
+    // Oscar currently stores rows bottom-to-top, so pixels()[0] is the bottom-left
+    // pixel. This is expected to flip in #65 (PR 1).
+    assert_color_near(jpeg.pixels()[0], osc::Color::blue(), tolerance);
+    assert_color_near(jpeg.pixels()[1], osc::Color::white(), tolerance);
+    assert_color_near(jpeg.pixels()[2], osc::Color::red(), tolerance);
+    assert_color_near(jpeg.pixels()[3], osc::Color::green(), tolerance);
 }
