@@ -2,7 +2,6 @@
 
 #include <liboscar/graphics/color_space.h>
 #include <liboscar/graphics/texture2d.h>
-#include <liboscar/maths/common_functions.h>
 #include <liboscar/maths/geometric_functions.h>
 #include <liboscar/platform/resource_stream.h>
 #include <liboscar/tests/oscar_tests_config.h>
@@ -166,12 +165,7 @@ TEST(JPEG, write_is_compatible_with_reader)
     // Ensure the pixels are approximately equal to (lossy compression) the ones that were put in.
     ASSERT_EQ(parsed_pixels.size(), pixels.size());
     for (size_t i = 0; i < parsed_pixels.size(); ++i) {
-        for (size_t component = 0; component < std::tuple_size_v<Color32>; ++component) {
-            ASSERT_TRUE(equal_within_absdiff(
-                parsed_pixels[i][component].normalized_value(),
-                pixels[i][component].normalized_value(),
-                0.01f));
-        }
+        OSC_ASSERT_COLOR_NEAR(Color{parsed_pixels[i]}, Color{pixels[i]}, 0.01f);
     }
 }
 

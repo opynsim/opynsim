@@ -11,7 +11,6 @@
 
 #include <gtest/gtest.h>
 
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <format>
@@ -123,21 +122,17 @@ namespace osc::tests
 // Define "color nearness" test assertions
 #define OSC_COLOR_NEAR_INTERNAL(val1, val2, tol, failure_macro)                                    \
     do {                                                                                           \
-        const osc::Color _v1 = (val1);                                                             \
-        const osc::Color _v2 = (val2);                                                             \
+        const osc::Color _c1 = (val1);                                                             \
+        const osc::Color _c2 = (val2);                                                             \
         const float _tol = (tol);                                                                  \
-        osc::Color _delta;                                                                         \
-        bool _near = true;                                                                         \
-        for (size_t _i = 0; _i < _v1.size(); ++_i) {                                               \
-            _delta[_i] = std::abs(_v1[_i] - _v2[_i]);                                              \
-            _near = _near and osc::equal_within_absdiff(_v1[_i], _v2[_i], _tol);                   \
-        }                                                                                          \
-        if (not _near) {                                                                           \
+        const osc::Vector4 _v1{_c1};                                                               \
+        const osc::Vector4 _v2{_c2};                                                               \
+        if (not osc::all_of(osc::equal_within_absdiff(_v1, _v2, _tol))) {                          \
             failure_macro << "Difference between " #val1 " and " #val2 " exceeds tolerance "       \
                           << _tol << '\n'                                                          \
-                          << std::format("    Actual:   {}\n", _v1)                                \
-                          << std::format("    Expected: {}\n", _v2)                                \
-                          << std::format("    Delta:    {}\n", _delta);                            \
+                          << std::format("    Actual:   {}\n", _c1)                                \
+                          << std::format("    Expected: {}\n", _c2)                                \
+                          << std::format("    Delta:    {}\n", osc::Color{osc::abs(_v1 - _v2)});   \
         }                                                                                          \
     } while (0)
 #define OSC_ASSERT_COLOR_NEAR(val1, val2, tol) OSC_COLOR_NEAR_INTERNAL(val1, val2, tol, FAIL())

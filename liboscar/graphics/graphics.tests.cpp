@@ -10,6 +10,7 @@
 #include <liboscar/graphics/sub_mesh_descriptor.h>
 #include <liboscar/maths/transform.h>
 #include <liboscar/platform/app.h>
+#include <liboscar/tests/test_helpers.h>
 
 #include <gtest/gtest.h>
 
@@ -257,8 +258,5 @@ TEST_F(
     graphics::copy_texture(final_output, cpu_texture);
     const auto pixels = cpu_texture.pixels();
     ASSERT_EQ(pixels.size(), 1);
-    ASSERT_NEAR(pixels.front().r, Color::purple().r, 1.0f / 255.0f);
-    ASSERT_NEAR(pixels.front().g, Color::purple().g, 1.0f / 255.0f);
-    ASSERT_NEAR(pixels.front().b, Color::purple().b, 1.0f / 255.0f);
-    ASSERT_NEAR(pixels.front().a, Color::purple().a, 1.0f / 255.0f);
+    OSC_ASSERT_COLOR_NEAR(pixels.front(), Color::purple(), 1.0f / 255.0f);
 }
