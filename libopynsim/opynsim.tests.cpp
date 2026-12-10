@@ -10,6 +10,7 @@
 #include <liboscar/graphics/texture2d.h>
 #include <liboscar/graphics/texture_format.h>
 #include <liboscar/maths/vector.h>
+#include <liboscar/tests/test_helpers.h>
 #include <liboscar/utilities/string_helpers.h>
 
 #include <array>
@@ -22,20 +23,6 @@
 using namespace opyn;
 
 namespace rgs = std::ranges;
-
-namespace
-{
-    void assert_color_near(
-        const osc::Color& actual,
-        const osc::Color& expected,
-        const float tolerance)
-    {
-        const float tol = tolerance / 255.0f;
-        for (size_t i = 0; i < 4; ++i) {
-            ASSERT_NEAR(actual[i], expected[i], tol) << "component " << i;
-        }
-    }
-}
 
 TEST(opynsim, read_osim_throws_if_file_doesnt_exist)
 {
@@ -642,12 +629,12 @@ TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
 
     // Allow each component to be off by up to 2 (out of 255) to account for
     // lossy JPEG compression.
-    constexpr float tolerance = 2.0f;
+    constexpr float tolerance = 2.0f / 255.0f;
 
     // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
     // bottom-left pixel.
-    assert_color_near(jpeg.pixels()[0], osc::Color::blue(), tolerance);
-    assert_color_near(jpeg.pixels()[1], osc::Color::white(), tolerance);
-    assert_color_near(jpeg.pixels()[2], osc::Color::red(), tolerance);
-    assert_color_near(jpeg.pixels()[3], osc::Color::green(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[0], osc::Color::blue(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[1], osc::Color::white(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[2], osc::Color::red(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[3], osc::Color::green(), tolerance);
 }

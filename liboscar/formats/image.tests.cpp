@@ -6,6 +6,7 @@
 #include <liboscar/maths/geometric_functions.h>
 #include <liboscar/platform/resource_stream.h>
 #include <liboscar/tests/oscar_tests_config.h>
+#include <liboscar/tests/test_helpers.h>
 #include <liboscar/utilities/null_ostream.h>
 
 #include <gtest/gtest.h>
@@ -48,17 +49,6 @@ namespace
         return s_pixels;
     }
 
-    void assert_color_near(
-        const Color& actual,
-        const Color& expected,
-        const float tolerance)
-    {
-        const float tol = tolerance / 255.0f;
-        for (size_t i = 0; i < 4; ++i) {
-            ASSERT_NEAR(actual[i], expected[i], tol) << "component " << i;
-        }
-    }
-
     void assert_pixels_near(
         const std::vector<Color>& actual,
         const std::vector<Color>& expected,
@@ -67,7 +57,7 @@ namespace
         ASSERT_EQ(actual.size(), expected.size());
         for (size_t i = 0; i < actual.size(); ++i) {
             SCOPED_TRACE("pixel " + std::to_string(i));
-            assert_color_near(actual[i], expected[i], tolerance);
+            OSC_ASSERT_COLOR_NEAR(actual[i], expected[i], tolerance);
         }
     }
 }
@@ -212,7 +202,7 @@ TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
 
         // Allow each component to be off by up to 2 (out of 255) to account for
         // lossy JPEG compression.
-        assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
+        OSC_ASSERT_COLOR_NEAR(pixels[i], expected_rgbw_pixels()[i], 2.0f / 255.0f);
     }
 }
 
@@ -231,7 +221,7 @@ TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
 
         // HDR files store each channel as a lossy 8-bit mantissa with an exponent shared by
         // the pixel's channels, so the decoded values are only approximately 0.0 and 1.0.
-        assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
+        OSC_ASSERT_COLOR_NEAR(pixels[i], expected_rgbw_pixels()[i], 2.0f / 255.0f);
     }
 }
 
@@ -271,7 +261,7 @@ TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
 
     // Allow each component to be off by up to 2 (out of 255) to account for
     // lossy JPEG compression.
-    assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f);
+    assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f / 255.0f);
 }
 
 TEST(Image, read_into_texture_with_FlipVertically_loads_rgbw_png_top_row_first)
@@ -283,5 +273,7 @@ TEST(Image, read_into_texture_with_FlipVertically_loads_rgbw_png_top_row_first)
             ImageLoadingFlag::FlipVertically);
 
     // With `FlipVertically`, the top row is stored first: the inverse of the default.
-    ASSERT_EQ(texture.pixels(), (std::vector{Color::red(), Color::green(), Color::blue(), Color::white()}));
+    ASSERT_EQ(
+        texture.pixels(),
+        (std::vector{Color::red(), Color::green(), Color::blue(), Color::white()}));
 }
