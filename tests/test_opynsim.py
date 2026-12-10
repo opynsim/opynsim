@@ -501,7 +501,7 @@ def test_read_jpg_alias_also_works():
 def test_read_png_reads_rgbw_file_in_correct_order():
     import numpy as np
 
-    png = opynsim.read_png(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/rgbw.png")
+    png = opynsim.read_png(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/2x2_rgbw.png")
     pixels = png.pixels_rgba32()
 
     assert pixels.shape == (2, 2, 4)
@@ -513,7 +513,7 @@ def test_read_png_reads_rgbw_file_in_correct_order():
 def test_read_jpeg_reads_rgbw_file_in_correct_order():
     import numpy as np
 
-    jpeg = opynsim.read_jpeg(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/rgbw.jpeg")
+    jpeg = opynsim.read_jpeg(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/2x2_rgbw.jpeg")
     pixels = jpeg.pixels_rgba32()
 
     assert pixels.shape == (2, 2, 4)

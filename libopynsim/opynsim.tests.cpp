@@ -617,7 +617,7 @@ TEST(opynsim, read_png_reads_rgbw_file_in_correct_order)
     opyn::init();
 
     const osc::Texture2D png =
-        read_png(opynsim_tests_resources_directory() / "Documents/rgbw.png");
+        read_png(opynsim_tests_resources_directory() / "Documents/2x2_rgbw.png");
 
     ASSERT_EQ(png.pixel_dimensions(), osc::Vector2i(2, 2));
     ASSERT_EQ(png.texture_format(), osc::TextureFormat::RGB24);
@@ -635,7 +635,7 @@ TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
     opyn::init();
 
     const osc::Texture2D jpeg =
-        read_jpeg(opynsim_tests_resources_directory() / "Documents/rgbw.jpeg");
+        read_jpeg(opynsim_tests_resources_directory() / "Documents/2x2_rgbw.jpeg");
 
     ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(2, 2));
     ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);

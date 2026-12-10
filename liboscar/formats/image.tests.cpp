@@ -22,22 +22,19 @@ using namespace osc;
 
 namespace
 {
-    // A 2x2 image:
-    // - red, green on the top row
-    // - blue, white on the bottom row
     std::filesystem::path rgbw_png_path()
     {
-        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.png";
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.png";
     }
 
     std::filesystem::path rgbw_jpeg_path()
     {
-        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.jpeg";
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.jpeg";
     }
 
     std::filesystem::path rgbw_hdr_path()
     {
-        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.hdr";
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.hdr";
     }
 
     // Oscar currently stores rows bottom-to-top, so `pixels()[0]` is the bottom-left
