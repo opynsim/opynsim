@@ -32,8 +32,8 @@ namespace
     )";
     constexpr Vector2i c_rgbw_svg_dimensions = {2, 2};
 
-    // Oscar currently stores rows bottom-to-top, so `pixels()[0]` is the bottom-left
-    // pixel. This is expected to flip in #65 (PR 1).
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
     const std::array<Color, 4>& expected_rgbw_pixels()
     {
         static constexpr std::array s_pixels = {

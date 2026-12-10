@@ -37,8 +37,8 @@ namespace
         return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.hdr";
     }
 
-    // Oscar currently stores rows bottom-to-top, so `pixels()[0]` is the bottom-left
-    // pixel. This is expected to flip in #65 (PR 1).
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
     const std::array<Color, 4>& expected_rgbw_pixels()
     {
         static constexpr std::array s_pixels = {
@@ -210,7 +210,8 @@ TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
     for (size_t i = 0; i < pixels.size(); ++i) {
         SCOPED_TRACE("pixel " + std::to_string(i));
 
-        // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
+        // Allow each component to be off by up to 2 (out of 255) to account for
+        // lossy JPEG compression.
         assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
     }
 }
@@ -221,23 +222,24 @@ TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
         Image::read_into_texture(ResourceStream{rgbw_hdr_path()}, ColorSpace::Linear);
 
     ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
-    ASSERT_EQ(texture.texture_format(), TextureFormat::RGBFloat);  // The HDR loader was used.
+    ASSERT_EQ(texture.texture_format(), TextureFormat::RGBFloat);
 
-    // stb decodes RGBE to the middle of each mantissa step, so values are off by up to 1/256.
     const std::vector<Color> pixels = texture.pixels();
     ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
     for (size_t i = 0; i < pixels.size(); ++i) {
         SCOPED_TRACE("pixel " + std::to_string(i));
+
+        // HDR files store each channel as a lossy 8-bit mantissa with an exponent shared by
+        // the pixel's channels, so the decoded values are only approximately 0.0 and 1.0.
         assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
     }
 }
 
 TEST(PNG, write_produces_same_row_order_as_externally_created_png)
 {
-    // The `read_into_texture_loads_rgbw_png_*` test pins the reader to an externally
-    // created file. This test then pins the writer to the reader, so a flip that is
-    // removed from only one of them is caught (a plain write/read round trip
-    // can't catch a flip that is removed from both).
+    // This is a round-trip test (read-write-read) that ensures data read via the reader
+    // is then written correctly by the writer. Handy for spotting bugs like incorrect
+    // Y flipping.
     const Texture2D reference =
         Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
 
@@ -253,7 +255,9 @@ TEST(PNG, write_produces_same_row_order_as_externally_created_png)
 
 TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
 {
-    // See `PNG.write_produces_same_row_order_as_externally_created_png`.
+    // This is a round-trip test (read-write-read) that ensures data read via the reader
+    // is then written correctly by the writer. Handy for spotting bugs like incorrect
+    // Y flipping.
     const Texture2D reference =
         Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
 
@@ -265,7 +269,8 @@ TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
 
     ASSERT_EQ(reparsed.pixel_dimensions(), reference.pixel_dimensions());
 
-    // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
     assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f);
 }
 
@@ -277,6 +282,6 @@ TEST(Image, read_into_texture_with_FlipVertically_loads_rgbw_png_top_row_first)
             ColorSpace::sRGB,
             ImageLoadingFlag::FlipVertically);
 
-    // Currently the inverse of the default (see `expected_rgbw_pixels`). Expected to flip in #65 (PR 1).
+    // With `FlipVertically`, the top row is stored first: the inverse of the default.
     ASSERT_EQ(texture.pixels(), (std::vector{Color::red(), Color::green(), Color::blue(), Color::white()}));
 }
