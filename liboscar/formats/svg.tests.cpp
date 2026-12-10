@@ -5,7 +5,6 @@
 #include <liboscar/graphics/color.h>
 #include <liboscar/maths/vector.h>
 
-#include <array>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -34,13 +33,12 @@ namespace
 
     // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
     // bottom-left pixel.
-    const std::array<Color, 4>& expected_rgbw_pixels()
+    std::vector<Color> expected_rgbw_pixels()
     {
-        static constexpr std::array s_pixels = {
+        return {
             Color::blue(), Color::white(),  // bottom row
             Color::red(),  Color::green(),  // top row
         };
-        return s_pixels;
     }
 }
 
@@ -70,9 +68,5 @@ TEST(SVG, read_into_texture_loads_rgbw_svg_in_expected_row_order)
     const Texture2D returned_texture = SVG::read_into_texture(ss);
 
     ASSERT_EQ(returned_texture.pixel_dimensions(), c_rgbw_svg_dimensions);
-    const std::vector<Color> pixels = returned_texture.pixels();
-    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
-    for (size_t i = 0; i < pixels.size(); ++i) {
-        ASSERT_EQ(pixels[i], expected_rgbw_pixels()[i]) << "pixel " << i;
-    }
+    ASSERT_EQ(returned_texture.pixels(), expected_rgbw_pixels());
 }

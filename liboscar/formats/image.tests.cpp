@@ -40,13 +40,12 @@ namespace
 
     // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
     // bottom-left pixel.
-    const std::array<Color, 4>& expected_rgbw_pixels()
+    std::vector<Color> expected_rgbw_pixels()
     {
-        static constexpr std::array s_pixels = {
+        return {
             Color::blue(), Color::white(),  // bottom row
             Color::red(),  Color::green(),  // top row
         };
-        return s_pixels;
     }
 
     void assert_pixels_near(
@@ -182,11 +181,7 @@ TEST(Image, read_into_texture_loads_rgbw_png_in_expected_row_order)
         Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
 
     ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
-    const std::vector<Color> pixels = texture.pixels();
-    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
-    for (size_t i = 0; i < pixels.size(); ++i) {
-        ASSERT_EQ(pixels[i], expected_rgbw_pixels()[i]) << "pixel " << i;
-    }
+    ASSERT_EQ(texture.pixels(), expected_rgbw_pixels());
 }
 
 TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
@@ -195,15 +190,10 @@ TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
         Image::read_into_texture(ResourceStream{rgbw_jpeg_path()}, ColorSpace::sRGB);
 
     ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
-    const std::vector<Color> pixels = texture.pixels();
-    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
-    for (size_t i = 0; i < pixels.size(); ++i) {
-        SCOPED_TRACE("pixel " + std::to_string(i));
 
-        // Allow each component to be off by up to 2 (out of 255) to account for
-        // lossy JPEG compression.
-        OSC_ASSERT_COLOR_NEAR(pixels[i], expected_rgbw_pixels()[i], 2.0f / 255.0f);
-    }
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
+    assert_pixels_near(texture.pixels(), expected_rgbw_pixels(), 2.0f / 255.0f);
 }
 
 TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
@@ -214,15 +204,9 @@ TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
     ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
     ASSERT_EQ(texture.texture_format(), TextureFormat::RGBFloat);
 
-    const std::vector<Color> pixels = texture.pixels();
-    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
-    for (size_t i = 0; i < pixels.size(); ++i) {
-        SCOPED_TRACE("pixel " + std::to_string(i));
-
-        // HDR files store each channel as a lossy 8-bit mantissa with an exponent shared by
-        // the pixel's channels, so the decoded values are only approximately 0.0 and 1.0.
-        OSC_ASSERT_COLOR_NEAR(pixels[i], expected_rgbw_pixels()[i], 2.0f / 255.0f);
-    }
+    // HDR files store each channel as a lossy 8-bit mantissa with an exponent shared by
+    // the pixel's channels, so the decoded values are only approximately 0.0 and 1.0.
+    assert_pixels_near(texture.pixels(), expected_rgbw_pixels(), 2.0f / 255.0f);
 }
 
 TEST(PNG, write_produces_same_row_order_as_externally_created_png)

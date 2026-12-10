@@ -611,10 +611,11 @@ TEST(opynsim, read_png_reads_rgbw_file_in_correct_order)
 
     // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
     // bottom-left pixel.
-    ASSERT_EQ(png.pixels()[0], osc::Color::blue());
-    ASSERT_EQ(png.pixels()[1], osc::Color::white());
-    ASSERT_EQ(png.pixels()[2], osc::Color::red());
-    ASSERT_EQ(png.pixels()[3], osc::Color::green());
+    const std::vector expected_pixels = {
+        osc::Color::blue(), osc::Color::white(),  // bottom row
+        osc::Color::red(),  osc::Color::green(),  // top row
+    };
+    ASSERT_EQ(png.pixels(), expected_pixels);
 }
 
 TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
