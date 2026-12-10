@@ -622,8 +622,8 @@ TEST(opynsim, read_png_reads_rgbw_file_in_correct_order)
     ASSERT_EQ(png.pixel_dimensions(), osc::Vector2i(2, 2));
     ASSERT_EQ(png.texture_format(), osc::TextureFormat::RGB24);
 
-    // Oscar currently stores rows bottom-to-top, so pixels()[0] is the bottom-left
-    // pixel. This is expected to flip in #65 (PR 1).
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
     ASSERT_EQ(png.pixels()[0], osc::Color::blue());
     ASSERT_EQ(png.pixels()[1], osc::Color::white());
     ASSERT_EQ(png.pixels()[2], osc::Color::red());
@@ -640,11 +640,12 @@ TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
     ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(2, 2));
     ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);
 
-    // Same as the Python tests' atol=2
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
     constexpr float tolerance = 2.0f;
 
-    // Oscar currently stores rows bottom-to-top, so pixels()[0] is the bottom-left
-    // pixel. This is expected to flip in #65 (PR 1).
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
     assert_color_near(jpeg.pixels()[0], osc::Color::blue(), tolerance);
     assert_color_near(jpeg.pixels()[1], osc::Color::white(), tolerance);
     assert_color_near(jpeg.pixels()[2], osc::Color::red(), tolerance);
