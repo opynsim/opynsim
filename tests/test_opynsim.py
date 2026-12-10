@@ -498,6 +498,30 @@ def test_read_jpg_alias_also_works():
     assert pixels.shape == (1, 1, 4)
     assert np.array_equal(pixels[0, 0], np.array([255, 255, 255, 255]))
 
+def test_read_png_reads_rgbw_file_in_correct_order():
+    import numpy as np
+
+    png = opynsim.read_png(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/2x2_rgbw.png")
+    pixels = png.pixels_rgba32()
+
+    assert pixels.shape == (2, 2, 4)
+    assert np.array_equal(pixels[0, 0], np.array([255, 0, 0, 255]))
+    assert np.array_equal(pixels[0, 1], np.array([0, 255, 0, 255]))
+    assert np.array_equal(pixels[1, 0], np.array([0, 0, 255, 255]))
+    assert np.array_equal(pixels[1, 1], np.array([255, 255, 255, 255]))
+
+def test_read_jpeg_reads_rgbw_file_in_correct_order():
+    import numpy as np
+
+    jpeg = opynsim.read_jpeg(Path(__file__).resolve().parent / "../libopynsim/tests/resources/Documents/2x2_rgbw.jpeg")
+    pixels = jpeg.pixels_rgba32()
+
+    assert pixels.shape == (2, 2, 4)
+    assert np.allclose(pixels[0, 0], np.array([255, 0, 0, 255]), atol=2)
+    assert np.allclose(pixels[0, 1], np.array([0, 255, 0, 255]), atol=2)
+    assert np.allclose(pixels[1, 0], np.array([0, 0, 255, 255]), atol=2)
+    assert np.allclose(pixels[1, 1], np.array([255, 255, 255, 255]), atol=2)
+
 def test_is_and_set_coordinate_locked_works():
     osim = opynsim.read_osim(Path(__file__).resolve().parent / "../libopynsim/tests/resources/pendulum/pendulum.osim")
     model = osim.compile()

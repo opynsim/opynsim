@@ -10,6 +10,7 @@
 #include <liboscar/graphics/texture2d.h>
 #include <liboscar/graphics/texture_format.h>
 #include <liboscar/maths/vector.h>
+#include <liboscar/tests/test_helpers.h>
 #include <liboscar/utilities/string_helpers.h>
 
 #include <array>
@@ -596,4 +597,45 @@ TEST(opynsim, read_jpg_alias_also_works)
     ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(1, 1));
     ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);
     ASSERT_EQ(jpeg.pixels().front(), osc::Color::white());
+}
+
+TEST(opynsim, read_png_reads_rgbw_file_in_correct_order)
+{
+    opyn::init();
+
+    const osc::Texture2D png =
+        read_png(opynsim_tests_resources_directory() / "Documents/2x2_rgbw.png");
+
+    ASSERT_EQ(png.pixel_dimensions(), osc::Vector2i(2, 2));
+    ASSERT_EQ(png.texture_format(), osc::TextureFormat::RGB24);
+
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
+    const std::vector expected_pixels = {
+        osc::Color::blue(), osc::Color::white(),  // bottom row
+        osc::Color::red(),  osc::Color::green(),  // top row
+    };
+    ASSERT_EQ(png.pixels(), expected_pixels);
+}
+
+TEST(opynsim, read_jpeg_reads_rgbw_file_in_correct_order)
+{
+    opyn::init();
+
+    const osc::Texture2D jpeg =
+        read_jpeg(opynsim_tests_resources_directory() / "Documents/2x2_rgbw.jpeg");
+
+    ASSERT_EQ(jpeg.pixel_dimensions(), osc::Vector2i(2, 2));
+    ASSERT_EQ(jpeg.texture_format(), osc::TextureFormat::RGB24);
+
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
+    constexpr float tolerance = 2.0f / 255.0f;
+
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[0], osc::Color::blue(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[1], osc::Color::white(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[2], osc::Color::red(), tolerance);
+    OSC_ASSERT_COLOR_NEAR(jpeg.pixels()[3], osc::Color::green(), tolerance);
 }

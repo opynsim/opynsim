@@ -6,15 +6,60 @@
 #include <liboscar/maths/geometric_functions.h>
 #include <liboscar/platform/resource_stream.h>
 #include <liboscar/tests/oscar_tests_config.h>
+#include <liboscar/tests/test_helpers.h>
 #include <liboscar/utilities/null_ostream.h>
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <filesystem>
+#include <sstream>
+#include <string>
+#include <vector>
 
 using namespace osc;
+
+namespace
+{
+    std::filesystem::path rgbw_png_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.png";
+    }
+
+    std::filesystem::path rgbw_jpeg_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.jpeg";
+    }
+
+    std::filesystem::path rgbw_hdr_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "2x2_rgbw.hdr";
+    }
+
+    // Pixels are stored in `Texture2D` bottom-to-top, so `pixels()[0]` is the
+    // bottom-left pixel.
+    std::vector<Color> expected_rgbw_pixels()
+    {
+        return {
+            Color::blue(), Color::white(),  // bottom row
+            Color::red(),  Color::green(),  // top row
+        };
+    }
+
+    void assert_pixels_near(
+        const std::vector<Color>& actual,
+        const std::vector<Color>& expected,
+        const float tolerance)
+    {
+        ASSERT_EQ(actual.size(), expected.size());
+        for (size_t i = 0; i < actual.size(); ++i) {
+            SCOPED_TRACE("pixel " + std::to_string(i));
+            OSC_ASSERT_COLOR_NEAR(actual[i], expected[i], tolerance);
+        }
+    }
+}
 
 TEST(Image, read_into_texture_respects_sRGB_color_space)
 {
@@ -128,4 +173,91 @@ TEST(JPEG, write_is_compatible_with_reader)
                 0.01f));
         }
     }
+}
+
+TEST(Image, read_into_texture_loads_rgbw_png_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+    ASSERT_EQ(texture.pixels(), expected_rgbw_pixels());
+}
+
+TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_jpeg_path()}, ColorSpace::sRGB);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
+    assert_pixels_near(texture.pixels(), expected_rgbw_pixels(), 2.0f / 255.0f);
+}
+
+TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_hdr_path()}, ColorSpace::Linear);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+    ASSERT_EQ(texture.texture_format(), TextureFormat::RGBFloat);
+
+    // HDR files store each channel as a lossy 8-bit mantissa with an exponent shared by
+    // the pixel's channels, so the decoded values are only approximately 0.0 and 1.0.
+    assert_pixels_near(texture.pixels(), expected_rgbw_pixels(), 2.0f / 255.0f);
+}
+
+TEST(PNG, write_produces_same_row_order_as_externally_created_png)
+{
+    // This is a round-trip test (read-write-read) that ensures data read via the reader
+    // is then written correctly by the writer. Handy for spotting bugs like incorrect
+    // Y flipping.
+    const Texture2D reference =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    std::ostringstream written_stream;
+    PNG::write(written_stream, reference);
+    std::istringstream input_stream{written_stream.str()};
+    const Texture2D reparsed =
+        Image::read_into_texture(input_stream, "written.png", ColorSpace::sRGB);
+
+    ASSERT_EQ(reparsed.pixel_dimensions(), reference.pixel_dimensions());
+    ASSERT_EQ(reparsed.pixels(), reference.pixels());
+}
+
+TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
+{
+    // This is a round-trip test (read-write-read) that ensures data read via the reader
+    // is then written correctly by the writer. Handy for spotting bugs like incorrect
+    // Y flipping.
+    const Texture2D reference =
+        Image::read_into_texture(ResourceStream{rgbw_png_path()}, ColorSpace::sRGB);
+
+    std::ostringstream written_stream;
+    JPEG::write(written_stream, reference, 1.0f);
+    std::istringstream input_stream{written_stream.str()};
+    const Texture2D reparsed =
+        Image::read_into_texture(input_stream, "written.jpeg", ColorSpace::sRGB);
+
+    ASSERT_EQ(reparsed.pixel_dimensions(), reference.pixel_dimensions());
+
+    // Allow each component to be off by up to 2 (out of 255) to account for
+    // lossy JPEG compression.
+    assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f / 255.0f);
+}
+
+TEST(Image, read_into_texture_with_FlipVertically_loads_rgbw_png_top_row_first)
+{
+    const Texture2D texture =
+        Image::read_into_texture(
+            ResourceStream{rgbw_png_path()},
+            ColorSpace::sRGB,
+            ImageLoadingFlag::FlipVertically);
+
+    // With `FlipVertically`, the top row is stored first: the inverse of the default.
+    ASSERT_EQ(
+        texture.pixels(),
+        (std::vector{Color::red(), Color::green(), Color::blue(), Color::white()}));
 }
