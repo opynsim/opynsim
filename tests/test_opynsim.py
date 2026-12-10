@@ -620,3 +620,55 @@ def test_render_model_in_state_can_be_given_a_scene_cache():
     # i.e. it can be reused
     opynsim.render_model_in_state(model, state, background_color=opynsim.Color(1.0, 0.0, 0.0, 1.0), scene_cache=scene_cache)
     opynsim.render_model_in_state(model, state, background_color=opynsim.Color(0.0, 1.0, 0.0, 1.0), scene_cache=scene_cache)
+
+def test_render_model_in_state_output_is_top_row_first():
+    import numpy as np
+
+    model = opynsim.examples.pendulum_model()
+    state = model.initial_state(realized_to=opynsim.STAGE_REPORT)
+    background = opynsim.Color(1.0, 0.0, 0.0, 1.0)
+
+    # Camera 1 m above the floor, looking horizontally, so the horizon
+    # is mid-image: floor below it, background above it.
+    camera = opynsim.Camera(position=(0, 1, 3), direction=(0, 0, -1), up=(0, 1, 0))
+
+    render = opynsim.render_model_in_state(
+        model, state,
+        dimensions=(64, 48),
+        background_color=background,
+        draw_floor=True,
+        camera=camera,
+    )
+
+    pixels = render.pixels_rgba32().view(np.uint32)[..., 0]   # shape (48, 64)
+    background = np.array([255, 0, 0, 255], dtype=np.uint8).view(np.uint32)[0]
+
+    assert np.all(pixels[0] == background)        # top row: all background
+    assert not np.any(pixels[-1] == background)   # bottom row: no background
+
+def test_render_model_in_state_output_is_left_column_first():
+    import numpy as np
+
+    model = opynsim.examples.pendulum_model()
+    state = model.initial_state(realized_to=opynsim.STAGE_REPORT)
+    background = opynsim.Color(1.0, 0.0, 0.0, 1.0)
+
+    # Same camera as the top-row test, but rolled so that world +X is the top
+    # of the image. Image-right is then direction x up = world -Y, so the floor
+    # fills the right half and the background fills the left half. Together
+    # with the top-row test, this catches mirrored and rotated output.
+    camera = opynsim.Camera(position=(0, 1, 3), direction=(0, 0, -1), up=(1, 0, 0))
+
+    render = opynsim.render_model_in_state(
+        model, state,
+        dimensions=(64, 48),
+        background_color=background,
+        draw_floor=True,
+        camera=camera,
+    )
+
+    pixels = render.pixels_rgba32().view(np.uint32)[..., 0]   # shape (48, 64)
+    background = np.array([255, 0, 0, 255], dtype=np.uint8).view(np.uint32)[0]
+
+    assert np.all(pixels[:, 0] == background)        # top row: all background
+    assert not np.any(pixels[:, -1] == background)   # bottom row: no background
