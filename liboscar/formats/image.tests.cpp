@@ -271,3 +271,15 @@ TEST(JPEG, write_produces_same_row_order_as_externally_created_png)
     // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
     assert_pixels_near(reparsed.pixels(), reference.pixels(), 2.0f);
 }
+
+TEST(Image, read_into_texture_with_FlipVertically_loads_rgbw_png_top_row_first)
+{
+    const Texture2D texture =
+        Image::read_into_texture(
+            ResourceStream{rgbw_png_path()},
+            ColorSpace::sRGB,
+            ImageLoadingFlag::FlipVertically);
+
+    // Currently the inverse of the default (see `expected_rgbw_pixels`). Expected to flip in #65 (PR 1).
+    ASSERT_EQ(texture.pixels(), (std::vector{Color::red(), Color::green(), Color::blue(), Color::white()}));
+}
