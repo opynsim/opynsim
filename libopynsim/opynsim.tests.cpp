@@ -25,7 +25,10 @@ namespace rgs = std::ranges;
 
 namespace
 {
-    void assert_color_near(const osc::Color& actual, const osc::Color& expected, const float tolerance)
+    void assert_color_near(
+        const osc::Color& actual,
+        const osc::Color& expected,
+        const float tolerance)
     {
         const float tol = tolerance / 255.0f;
         for (size_t i = 0; i < 4; ++i) {
@@ -33,6 +36,7 @@ namespace
         }
     }
 }
+
 TEST(opynsim, read_osim_throws_if_file_doesnt_exist)
 {
     opyn::init();

@@ -35,6 +35,11 @@ namespace
         return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.jpeg";
     }
 
+    std::filesystem::path rgbw_hdr_path()
+    {
+        return std::filesystem::path{OSCAR_TESTS_RESOURCES_DIR} / "rgbw.hdr";
+    }
+
     // Oscar currently stores rows bottom-to-top, so `pixels()[0]` is the bottom-left
     // pixel. This is expected to flip in #65 (PR 1).
     const std::array<Color, 4>& expected_rgbw_pixels()
@@ -46,7 +51,10 @@ namespace
         return s_pixels;
     }
 
-    void assert_color_near(const Color& actual, const Color& expected, const float tolerance)
+    void assert_color_near(
+        const Color& actual,
+        const Color& expected,
+        const float tolerance)
     {
         const float tol = tolerance / 255.0f;
         for (size_t i = 0; i < 4; ++i) {
@@ -54,7 +62,10 @@ namespace
         }
     }
 
-    void assert_pixels_near(const std::vector<Color>& actual, const std::vector<Color>& expected, float const tolerance)
+    void assert_pixels_near(
+        const std::vector<Color>& actual,
+        const std::vector<Color>& expected,
+        const float tolerance)
     {
         ASSERT_EQ(actual.size(), expected.size());
         for (size_t i = 0; i < actual.size(); ++i) {
@@ -203,6 +214,23 @@ TEST(Image, read_into_texture_loads_rgbw_jpeg_in_expected_row_order)
         SCOPED_TRACE("pixel " + std::to_string(i));
 
         // Accounts for lossy (JPEG) compression: equivalent to the Python tests' atol=2.
+        assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
+    }
+}
+
+TEST(Image, read_into_texture_loads_rgbw_hdr_in_expected_row_order)
+{
+    const Texture2D texture =
+        Image::read_into_texture(ResourceStream{rgbw_hdr_path()}, ColorSpace::Linear);
+
+    ASSERT_EQ(texture.pixel_dimensions(), Vector2i(2, 2));
+    ASSERT_EQ(texture.texture_format(), TextureFormat::RGBFloat);  // The HDR loader was used.
+
+    // stb decodes RGBE to the middle of each mantissa step, so values are off by up to 1/256.
+    const std::vector<Color> pixels = texture.pixels();
+    ASSERT_EQ(pixels.size(), expected_rgbw_pixels().size());
+    for (size_t i = 0; i < pixels.size(); ++i) {
+        SCOPED_TRACE("pixel " + std::to_string(i));
         assert_color_near(pixels[i], expected_rgbw_pixels()[i], 2.0f);
     }
 }
