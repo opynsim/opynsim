@@ -376,10 +376,9 @@ TEST(Color, lerp_with_intermediate_interpolant_returns_expected_result)
     const float tolerance = 0.0001f;
 
     const Color rv = lerp(a, b, t);
+    const Color expected{(1.0f - t) * Vector4{a} + t * Vector4{b}};
 
-    for (size_t i = 0; i < 4; ++i) {
-        ASSERT_NEAR(rv[i], ((1.0f - t) * a[i]) + (t * b[i]), tolerance);
-    }
+    OSC_ASSERT_COLOR_NEAR(rv, expected, tolerance);
 }
 
 TEST(Color, works_with_std_hash)
@@ -452,6 +451,8 @@ TEST(Color, to_ColorHSLA_color_works_as_expected)
 TEST(Color, hsla_color_to_Color_works_as_expected)
 {
     for (const auto& tc : c_rgba_to_hsla_known_conversion_values) {
+        SCOPED_TRACE(tc);
+
         auto normalized = tc.expected_output;
         normalized.hue /= 360.0f;
 
