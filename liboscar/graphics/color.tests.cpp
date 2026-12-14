@@ -439,8 +439,11 @@ TEST(Color, try_parse_html_color_string_parses_LDR_RGBx32_hex_string_to_Color)
 
 TEST(Color, to_ColorHSLA_color_works_as_expected)
 {
-    for (const auto& [rgba, expected] : c_rgba_to_hsla_known_conversion_values) {
-        const auto got = to<ColorHSLA>(rgba);
+    for (const auto& tc : c_rgba_to_hsla_known_conversion_values) {
+        SCOPED_TRACE(tc);
+
+        const auto got = to<ColorHSLA>(tc.input);
+        const auto expected = tc.expected_output;
         ASSERT_NEAR(got.hue, expected.hue / 360.0f, c_hlsl_conversion_tolerance_per_component);
         ASSERT_NEAR(got.saturation, expected.saturation, c_hlsl_conversion_tolerance_per_component);
         ASSERT_NEAR(got.lightness, expected.lightness, c_hlsl_conversion_tolerance_per_component);
