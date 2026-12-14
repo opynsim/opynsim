@@ -34,11 +34,6 @@ namespace
             {{0.0f, 0.0f, 1.0f, 1.0f}, {240.0f, 1.0f, 0.5f, 1.0f}},  // blue
         });
 
-    std::ostream& operator<<(std::ostream& o, const KnownRGBAToHSLAConversions& test_case)
-    {
-        return o << "rgba = " << test_case.input << ", hsla = " << test_case.expected_output;
-    }
-
     constexpr float c_hlsl_conversion_tolerance_per_component = 0.0001f;
 }
 
@@ -439,11 +434,8 @@ TEST(Color, try_parse_html_color_string_parses_LDR_RGBx32_hex_string_to_Color)
 
 TEST(Color, to_ColorHSLA_color_works_as_expected)
 {
-    for (const auto& tc : c_rgba_to_hsla_known_conversion_values) {
-        SCOPED_TRACE(tc);
-
-        const auto got = to<ColorHSLA>(tc.input);
-        const auto expected = tc.expected_output;
+    for (const auto& [rgba, expected] : c_rgba_to_hsla_known_conversion_values) {
+        const auto got = to<ColorHSLA>(rgba);
         ASSERT_NEAR(got.hue, expected.hue / 360.0f, c_hlsl_conversion_tolerance_per_component);
         ASSERT_NEAR(got.saturation, expected.saturation, c_hlsl_conversion_tolerance_per_component);
         ASSERT_NEAR(got.lightness, expected.lightness, c_hlsl_conversion_tolerance_per_component);
@@ -454,8 +446,6 @@ TEST(Color, to_ColorHSLA_color_works_as_expected)
 TEST(Color, hsla_color_to_Color_works_as_expected)
 {
     for (const auto& tc : c_rgba_to_hsla_known_conversion_values) {
-        SCOPED_TRACE(tc);
-
         auto normalized = tc.expected_output;
         normalized.hue /= 360.0f;
 
