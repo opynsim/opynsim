@@ -4,6 +4,7 @@
 #include <liboscar/graphics/color_hsla.h>
 #include <liboscar/maths/math_helpers.h>
 #include <liboscar/maths/vector.h>
+#include <liboscar/tests/test_helpers.h>
 
 #include <gtest/gtest.h>
 
@@ -33,11 +34,6 @@ namespace
             {{0.0f, 0.0f, 1.0f, 1.0f}, {240.0f, 1.0f, 0.5f, 1.0f}},  // blue
         });
 
-    std::ostream& operator<<(std::ostream& o, const KnownRGBAToHSLAConversions& test_case)
-    {
-        return o << "rgba = " << test_case.input << ", hsla = " << test_case.expected_output;
-    }
-
     constexpr float c_hlsl_conversion_tolerance_per_component = 0.0001f;
 }
 
@@ -62,6 +58,7 @@ TEST(
 {
     static_assert(Color{Vector3{0.1f, 0.2f, 0.3f}, 0.7f} == Color{0.1f, 0.2f, 0.3f, 0.7f});
 }
+
 TEST(Color, can_construct_from_RGBA_floats)
 {
     const Color color{5.0f, 4.0f, 3.0f, 2.0f};
@@ -255,10 +252,7 @@ TEST(
     const Color converted_color = to_srgb_colorspace(to_linear_colorspace(original_color));
 
     constexpr float tolerance = 0.0001f;
-    ASSERT_NEAR(original_color.r, converted_color.r, tolerance);
-    ASSERT_NEAR(original_color.g, converted_color.g, tolerance);
-    ASSERT_NEAR(original_color.b, converted_color.b, tolerance);
-    ASSERT_NEAR(original_color.a, converted_color.a, tolerance);
+    OSC_ASSERT_COLOR_NEAR(original_color, converted_color, tolerance);
 }
 
 TEST(Color, conversion_to_Color32_returns_RGBA32_version_of_the_color)
@@ -377,10 +371,9 @@ TEST(Color, lerp_with_intermediate_interpolant_returns_expected_result)
     const float tolerance = 0.0001f;
 
     const Color rv = lerp(a, b, t);
+    const Color expected{(1.0f - t) * Vector4{a} + t * Vector4{b}};
 
-    for (size_t i = 0; i < 4; ++i) {
-        ASSERT_NEAR(rv[i], ((1.0f - t) * a[i]) + (t * b[i]), tolerance);
-    }
+    OSC_ASSERT_COLOR_NEAR(rv, expected, tolerance);
 }
 
 TEST(Color, works_with_std_hash)
@@ -457,14 +450,7 @@ TEST(Color, hsla_color_to_Color_works_as_expected)
         normalized.hue /= 360.0f;
 
         const auto got = to<Color>(normalized);
-        ASSERT_NEAR(got.r, tc.input.r, c_hlsl_conversion_tolerance_per_component)
-            << tc << ", got = " << got;
-        ASSERT_NEAR(got.g, tc.input.g, c_hlsl_conversion_tolerance_per_component)
-            << tc << ", got = " << got;
-        ASSERT_NEAR(got.b, tc.input.b, c_hlsl_conversion_tolerance_per_component)
-            << tc << ", got = " << got;
-        ASSERT_NEAR(got.a, tc.input.a, c_hlsl_conversion_tolerance_per_component)
-            << tc << ", got = " << got;
+        OSC_ASSERT_COLOR_NEAR(got, tc.input, c_hlsl_conversion_tolerance_per_component);
     }
 }
 
