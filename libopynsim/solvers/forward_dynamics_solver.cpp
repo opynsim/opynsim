@@ -96,7 +96,7 @@ public:
         // a forward integration can end is if there's an error.
         if (integrator_->isSimulationOver()) {
             throw std::runtime_error{
-                integrator_->getTerminationReasonString(integrator_->getTerminationReason())};
+                SimTK::Integrator::getTerminationReasonString(integrator_->getTerminationReason())};
         }
         if (step_status != SimTK::Integrator::ReachedReportTime) {
             throw std::runtime_error{

@@ -84,7 +84,7 @@ namespace
 
     // Returns a vector that is the same size as `vs`, but where
     // each element of the vector is:
-    // -  `1` if the corresponsing element in `vs` is  >0
+    // -  `1` if the corresponding element in `vs` is  >0
     // -  `0` if the corresponding element in `vs` is ==0
     // - `-1` if the corresponding element in `vs` is  <0
     template<int N>

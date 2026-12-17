@@ -323,7 +323,7 @@ namespace
                 integ->getTerminationReason() != SimTK::Integrator::ReachedFinalTime) {
 
                 // simulation ended because of an error: report the error and exit
-                log_error(integ->getTerminationReasonString(integ->getTerminationReason()));
+                log_error(SimTK::Integrator::getTerminationReasonString(integ->getTerminationReason()));
                 return SimulationStatus::Error;
             } else if (timestep_rv == SimTK::Integrator::ReachedReportTime) {
                 // report the step and continue

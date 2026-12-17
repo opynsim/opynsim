@@ -20,11 +20,11 @@ TEST(BoolLike, implicitly_converts_to_bool)
 TEST(BoolLike, cast_to_bool_ptr_works)
 {
     const BoolLike v{};
-    ASSERT_EQ(cast_to_bool_ptr(&v), std::bit_cast<const bool*>(&v));
+    ASSERT_EQ(cast_to_bool_ptr(&v), reinterpret_cast<const bool*>(&v));
 }
 
 TEST(BoolLike, cast_to_bool_ptr_non_const_works)
 {
     BoolLike v{};
-    ASSERT_EQ(cast_to_bool_ptr(&v), std::bit_cast<bool*>(&v));
+    ASSERT_EQ(cast_to_bool_ptr(&v), reinterpret_cast<bool*>(&v));
 }

@@ -1323,7 +1323,7 @@ void opyn::destroy_lazy_loaded_opynsim_app()
 
 NB_MODULE(
     _core,
-    _core_module)  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables,misc-use-anonymous-namespace)
+    core_module)  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables,misc-use-anonymous-namespace)
 {
     // Disable type/instance leak checks (for now ;)).
     nb::set_leak_warnings(false);
@@ -1334,45 +1334,45 @@ NB_MODULE(
         nb::cpp_function(&destroy_lazy_loaded_opynsim_app));
 
     // Initialize top-level functions/classes
-    def_symbol(_core_module);
-    def_model_specification(_core_module);
-    def_model_state_stage(_core_module);
-    def_model(_core_module);
-    def_model_state(_core_module);
-    def_model_states(_core_module);
-    def_dataframe(_core_module);
-    def_read_functions(_core_module);
-    python::def_color(_core_module);
-    python::def_scene_cache(_core_module);
-    python::def_texture2d(_core_module);
-    python::def_mesh(_core_module);
-    python::def_camera(_core_module);
-    def_render_model_in_state(_core_module);
-    python::def_model_warper(_core_module);
-    python::def_integrator_settings(_core_module);
-    python::def_forward_dynamics_solver(_core_module);
+    def_symbol(core_module);
+    def_model_specification(core_module);
+    def_model_state_stage(core_module);
+    def_model(core_module);
+    def_model_state(core_module);
+    def_model_states(core_module);
+    def_dataframe(core_module);
+    def_read_functions(core_module);
+    python::def_color(core_module);
+    python::def_scene_cache(core_module);
+    python::def_texture2d(core_module);
+    python::def_mesh(core_module);
+    python::def_camera(core_module);
+    def_render_model_in_state(core_module);
+    python::def_model_warper(core_module);
+    python::def_integrator_settings(core_module);
+    python::def_forward_dynamics_solver(core_module);
 
     // Initialize `config` submodule (also initializes the `opynsim` C++ API, logging, etc.).
     {
-        auto config_submodule = _core_module.def_submodule("config");
+        auto config_submodule = core_module.def_submodule("config");
         init_config_submodule(config_submodule);
     }
 
     // Initialize `examples` submodule.
     {
-        auto examples_submodule = _core_module.def_submodule("examples");
+        auto examples_submodule = core_module.def_submodule("examples");
         init_examples_submodule(examples_submodule);
     }
 
     // Initialize `tps3d` submodule.
     {
-        auto tps3d_submodule = _core_module.def_submodule("tps3d");
+        auto tps3d_submodule = core_module.def_submodule("tps3d");
         init_tps3d_submodule(tps3d_submodule);
     }
 
     // Initialize `ui` submodule.
     {
-        auto ui_submodule = _core_module.def_submodule("ui");
+        auto ui_submodule = core_module.def_submodule("ui");
         init_ui_submodule(ui_submodule);
     }
 }

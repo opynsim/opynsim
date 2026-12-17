@@ -9,6 +9,7 @@
 #include <liboscar/utilities/algorithms.h>
 #include <liboscar/utilities/assertions.h>
 
+#include <utility>
 #include <vector>
 
 using namespace osc;
@@ -29,7 +30,7 @@ void osc::Environment::add_user_output_extractor(const opyn::SharedOutputExtract
 }
 void osc::Environment::remove_user_output_extractor(int index)
 {
-    OSC_ASSERT(0 <= index and index < static_cast<int>(output_extractors_.size()));
+    OSC_ASSERT(0 <= index and std::cmp_less(index, output_extractors_.size()));
     output_extractors_.erase(output_extractors_.begin() + index);
 }
 bool osc::Environment::has_user_output_extractor(const opyn::SharedOutputExtractor& extractor) const

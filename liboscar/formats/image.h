@@ -23,8 +23,9 @@ namespace osc
         static Texture2D read_into_texture(
             Stream&& stream, ColorSpace color_space, ImageLoadingFlags flags = {})
         {
+            const std::string_view name = stream.name();
             return read_into_texture(
-                std::forward<Stream>(stream), stream.name(), color_space, flags);
+                std::forward<Stream>(stream), name, color_space, flags);
         }
     };
 

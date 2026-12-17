@@ -948,7 +948,7 @@ namespace
     // freeing the memory with `ImGui::MemFree`
     char* to_imgui_allocated_copy(std::span<const char> span)
     {
-        auto* ptr = std::bit_cast<char*>(ImGui::MemAlloc(span.size_bytes()));
+        auto* ptr = static_cast<char*>(ImGui::MemAlloc(span.size_bytes()));
         rgs::copy(span, ptr);
         return ptr;
     }

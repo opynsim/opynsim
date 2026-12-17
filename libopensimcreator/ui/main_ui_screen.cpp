@@ -250,7 +250,7 @@ public:
             // wants to show a "do you want to save changes?" popup to the user
 
             bool at_least_one_tab_handled_quit = false;
-            for (int i = 0; i < static_cast<int>(tabs_.size()); ++i) {
+            for (int i = 0; std::cmp_less(i, tabs_.size()); ++i) {
                 try {
                     at_least_one_tab_handled_quit =
                         tabs_[i]->on_event(e) || at_least_one_tab_handled_quit;
@@ -646,7 +646,7 @@ public:
         // coerce active tab, if it has become stale due to a deletion
         if (not get_requested_tab() and not get_active_tab() and not tabs_.empty()) {
             // focus the tab just to the left of the closed one
-            if (1 <= lowest_deleted_tab and lowest_deleted_tab <= static_cast<int>(tabs_.size())) {
+            if (1 <= lowest_deleted_tab and std::cmp_less_equal(lowest_deleted_tab, tabs_.size())) {
                 requested_tab_ = tabs_[lowest_deleted_tab - 1]->id();
             } else {
                 requested_tab_ = tabs_.front()->id();

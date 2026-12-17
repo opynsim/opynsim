@@ -29,7 +29,7 @@
 #include <liboscar/utilities/string_helpers.h>
 #include <liboscar/utilities/typelist.h>
 
-#if defined(WIN32)
+#ifdef WIN32
 #include <Windows.h>  // `GetEnvironmentVariableA` / `SetEnvironmentVariableA`
 #else
 #include <cstdlib>  // `setenv`
@@ -124,7 +124,7 @@ namespace
             return -1;
         }
 
-#if defined(WIN32)
+#ifdef WIN32
         if (!overwrite) {
             if (GetEnvironmentVariableA(name, NULL, 0) > 0) {
                 return 0; /* asked not to overwrite existing value. */

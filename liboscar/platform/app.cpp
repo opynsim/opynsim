@@ -108,7 +108,7 @@ PhysicalModifierKeys osc::Converter<ModifierKeys, PhysicalModifierKeys>::operato
     static_assert(
         std::is_same_v<ModifierKeys::underlying_type, PhysicalModifierKeys::underlying_type>);
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     // MacOS `ModifierKey` are remapped so that application code can write
     // keybinds as-if only writing for Windows/Linux. This function un-maps
     // them.
@@ -135,7 +135,7 @@ ModifierKeys osc::Converter<PhysicalModifierKeys, ModifierKeys>::operator()(
     static_assert(
         std::is_same_v<ModifierKeys::underlying_type, PhysicalModifierKeys::underlying_type>);
 
-#if defined(__APPLE__)
+#ifdef __APPLE__
     // MacOS `PhysicalModifierKeys` need to be remapped so that application code
     // can treat keybinds as-if only writing for Windows/Linux. This function maps
     // them.
@@ -1852,7 +1852,7 @@ public:
 
     bool has_input_focus(WindowID window_id) const
     {
-        return (SDL_GetWindowFlags(std::bit_cast<SDL_Window*>(to<void*>(window_id))) &
+        return (SDL_GetWindowFlags(static_cast<SDL_Window*>(to<void*>(window_id))) &
                 SDL_WINDOW_INPUT_FOCUS) != 0;
     }
 
@@ -1860,12 +1860,12 @@ public:
 
     void start_text_input(WindowID window_id)
     {
-        SDL_StartTextInput(std::bit_cast<SDL_Window*>(to<void*>(window_id)));
+        SDL_StartTextInput(static_cast<SDL_Window*>(to<void*>(window_id)));
     }
 
     void stop_text_input(WindowID window_id)
     {
-        SDL_StopTextInput(std::bit_cast<SDL_Window*>(to<void*>(window_id)));
+        SDL_StopTextInput(static_cast<SDL_Window*>(to<void*>(window_id)));
     }
 
     float highest_device_pixel_ratio() const

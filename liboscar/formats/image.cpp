@@ -229,6 +229,7 @@ void osc::PNG::write(std::ostream& out, const Texture2D& texture)
     //
     // (therefore, flipping is required)
     stbi_flip_vertically_on_write(c_stb_true);
+    // NOLINTBEGIN(clang-analyzer-security.ArrayBound)
     const int rv = stbi_write_png_to_func(
         osc_stbi_write_via_std_ostream,
         &out,
@@ -237,6 +238,7 @@ void osc::PNG::write(std::ostream& out, const Texture2D& texture)
         4,
         pixels.data(),
         row_stride);
+    // NOLINTEND(clang-analyzer-security.ArrayBound)
     stbi_flip_vertically_on_write(c_stb_false);
 
     if (rv == 0) {

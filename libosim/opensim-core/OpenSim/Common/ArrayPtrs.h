@@ -407,6 +407,7 @@ bool ensureCapacity(int aCapacity)
     }
 
     // COPY CURRENT ARRAY
+    // NOLINTBEGIN(clang-analyzer-security.ArrayBound)
     if(_array!=NULL) {
         for(i=0;i<_size;i++) newArray[i] = _array[i];
         for(i=_size;i<aCapacity;i++) newArray[i] = NULL;
@@ -414,6 +415,7 @@ bool ensureCapacity(int aCapacity)
     } else {
         for(i=0;i<aCapacity;i++) newArray[i] = NULL;
     }
+    // NOLINTEND(clang-analyzer-security.ArrayBound)
     
     // REASSIGN
     _capacity = aCapacity;
@@ -639,7 +641,7 @@ bool append(T *aObject)
     }
 
     // SET
-    _array[_size] = aObject;
+    _array[_size] = aObject;  // NOLINT(clang-analyzer-security.ArrayBound)
     _size++;
 
     return(true);

@@ -25,6 +25,7 @@ TEST(ForwardDynamicsSolver, works_for_basic_pendulum_example)
     const ModelState state = pendulum.initial_state();
     ForwardDynamicsSolver solver{pendulum, state};
     std::vector<ModelState> states;
+    states.reserve(num_samples);
     for (size_t i = 0; i < num_samples; ++i) {
         states.push_back(
             solver.integrate_to(static_cast<double>(i) * step_size, ModelStateStage::dynamics));

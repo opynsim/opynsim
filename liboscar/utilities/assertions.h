@@ -26,7 +26,7 @@ namespace osc::detail
 
 #if OPYN_FORCE_ASSERTS_ENABLED
 #define OSC_ASSERT(expr) OSC_ASSERT_ALWAYS(expr)
-#elif !defined(NDEBUG)
+#elifndef NDEBUG
 #define OSC_ASSERT(expr) OSC_ASSERT_ALWAYS(expr)
 #else
 #define OSC_ASSERT(expr)

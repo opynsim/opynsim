@@ -1,7 +1,6 @@
 #include "stl.h"
 
 #include <liboscar/graphics/mesh.h>
-#include <liboscar/maths/math_helpers.h>
 #include <liboscar/maths/triangle.h>
 #include <liboscar/maths/triangle_functions.h>
 #include <liboscar/maths/vector.h>
@@ -37,27 +36,27 @@ namespace
 
     void write_header(std::ostream& out, const STLMetadata& metadata)
     {
+        // Num bytes is the fixed size of the header, max chars is how many
+        // characters are permitted in the header after accounting for a NUL terminator.
         constexpr size_t c_num_bytes_in_stl_header = 80;
-        // Includes nul-terminator
         constexpr size_t c_max_chars_in_stl_header = c_num_bytes_in_stl_header - 1;
 
         const std::string header_content = calc_header_text(metadata);
         const size_t len = min(header_content.size(), c_max_chars_in_stl_header);
 
-        for (size_t i = 0; i < len; ++i) {
-            out << static_cast<uint8_t>(header_content[i]);
-        }
+        // Print header, then pad remainder with NULs.
+        out << std::string_view{header_content.data(), len};
         for (size_t i = 0; i < c_num_bytes_in_stl_header - len; ++i) {
-            out << static_cast<uint8_t>(0x00);
+            out << static_cast<char>(0x00);
         }
     }
 
     void write_u32_little_endian(std::ostream& out, uint32_t v)
     {
-        out << static_cast<uint8_t>((v) & 0xff);
-        out << static_cast<uint8_t>((v >> 8) & 0xff);
-        out << static_cast<uint8_t>((v >> 16) & 0xff);
-        out << static_cast<uint8_t>((v >> 24) & 0xff);
+        out << static_cast<char>((v) & 0xff);
+        out << static_cast<char>((v >> 8) & 0xff);
+        out << static_cast<char>((v >> 16) & 0xff);
+        out << static_cast<char>((v >> 24) & 0xff);
     }
 
     void write_num_triangles(std::ostream& out, const Mesh& mesh)
@@ -70,7 +69,7 @@ namespace
     {
         static_assert(std::numeric_limits<float>::is_iec559, "STL files use IEE754 floats");
         for (const std::byte& byte : view_object_representation(v)) {
-            out << static_cast<uint8_t>(byte);
+            out << static_cast<char>(byte);
         }
     }
 
@@ -83,8 +82,8 @@ namespace
 
     void write_attribute_count(std::ostream& out)
     {
-        out << static_cast<uint8_t>(0x00);
-        out << static_cast<uint8_t>(0x00);
+        out << static_cast<char>(0x00);
+        out << static_cast<char>(0x00);
     }
 
     void write_triangle(std::ostream& out, const Triangle& triangle)

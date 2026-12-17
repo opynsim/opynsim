@@ -47,7 +47,6 @@
 #include <OpenSim/Simulation/Model/Muscle.h>
 #include <OpenSim/Simulation/Model/PathPoint.h>
 #include <OpenSim/Simulation/Model/PathPointSet.h>
-#include <OpenSim/Simulation/Model/PointForceDirection.h>
 #include <OpenSim/Simulation/Model/Probe.h>
 #include <OpenSim/Simulation/Model/ProbeSet.h>
 #include <OpenSim/Simulation/Model/Station.h>
@@ -66,7 +65,6 @@
 #include <cmath>
 #include <compare>
 #include <cstddef>
-#include <cstdlib>
 #include <iterator>
 #include <memory>
 #include <mutex>
@@ -74,7 +72,6 @@
 #include <set>
 #include <span>
 #include <sstream>
-#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -350,7 +347,7 @@ const OpenSim::Component& opyn::get_owner_or_throw(const OpenSim::Component& c)
 const OpenSim::Component& opyn::get_owner_or(
     const OpenSim::Component& c, const OpenSim::Component& fallback)
 {
-    return c.hasOwner() ? c.getOwner() : fallback;
+    return c.hasOwner() ? c.getOwner() : fallback;  // NOLINT(bugprone-return-const-ref-from-parameter)
 }
 
 const OpenSim::Component* opyn::get_owner(const OpenSim::Component& c)

@@ -196,9 +196,8 @@ namespace osc
 
         void handle_possible_completion()
         {
-            if (static_cast<int>(selected_object_ids_.size()) <
-                options_.num_elements_user_must_choose) {
-
+            if (std::cmp_less(
+                    selected_object_ids_.size(), options_.num_elements_user_must_choose)) {
                 return;  // user hasn't selected enough stuff yet
             }
 
