@@ -339,3 +339,17 @@ TEST(DataFrame, series_constructor_assigns_attributes)
 
     ASSERT_EQ(df.attrs(), attrs);
 }
+
+TEST(DataFrame, slice_copies_items_correctly)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    const DataFrame sliced = df.slice(2, 3);
+    ASSERT_EQ(sliced[0], (Series{"column1", {6.0,  9.0, 12.0}}));
+    ASSERT_EQ(sliced[1], (Series{"column2", {7.0, 10.0, 13.0}}));
+    ASSERT_EQ(sliced[2], (Series{"column3", {8.0, 11.0, 14.0}}));
+}

@@ -694,6 +694,14 @@ namespace
 
                 See also: :meth:`__arrow_c_stream__` and :meth:`from_arrow`.
             )");
+        cls.def(
+            "slice",
+            &DataFrame::slice,
+            nb::arg("offset"),
+            nb::arg("length") = nb::none(),
+            R"(
+            ...
+            )");
     }
 
     void def_symbol(nb::module_& m)

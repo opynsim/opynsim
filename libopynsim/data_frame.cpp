@@ -197,6 +197,18 @@ opyn::DataFrame opyn::DataFrame::with_series(Series series) const
     return rv;
 }
 
+opyn::DataFrame opyn::DataFrame::slice(size_t offset, std::optional<size_t> length) const
+{
+    std::vector<Series> new_series{};
+    new_series.reserve(series_.size());
+    for (const Series& entry : series_)
+    {
+        new_series.push_back(entry.slice(offset, length));
+    }
+
+    return DataFrame{new_series, attrs_};
+}
+
 std::ostream& opyn::operator<<(std::ostream& out, const DataFrame& data_frame)
 {
     static constexpr size_t num_head_data_rows = 5;

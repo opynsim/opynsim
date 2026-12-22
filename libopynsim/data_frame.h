@@ -107,6 +107,9 @@ namespace opyn
         ///   caller to decide how to propagate metadata.
         DataFrame with_series(Series series) const;
 
+        /// Returns a new `DataFrame` containing only the `length` amount of rows starting from `offset`.
+        DataFrame slice(size_t offset, std::optional<size_t> length = std::nullopt) const;
+
     private:
         std::vector<Series> series_;
         std::unordered_map<std::string, size_t> column_to_index_lookup_;
