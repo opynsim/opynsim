@@ -41,7 +41,7 @@ target_include_directories(opynsim_tests
 target_link_libraries(opynsim_tests PRIVATE opynsim GTest::gtest)
 
 # tell CMake (+IDEs) how to find all tests
-if(OSC_DISCOVER_TESTS)
+if(OPYN_DISCOVER_TESTS)
     gtest_discover_tests(opynsim_tests)
 endif()
 
