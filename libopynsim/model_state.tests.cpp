@@ -2,6 +2,7 @@
 
 #include <libopynsim/examples.h>
 #include <libopynsim/model.h>
+#include <libopynsim/opynsim.h>
 #include <libopynsim/symbol.h>
 
 #include <gtest/gtest.h>
@@ -24,6 +25,8 @@ TEST(ModelState, equality_returns_true_in_trivial_case)
 
 TEST(ModelState, mutating_state_q_changes_equivalence)
 {
+    opyn::init();
+
     const Model model = examples::double_pendulum_model();
     const ModelState initial_state = model.initial_state(ModelStateStage::report);
     ModelState state = initial_state;
