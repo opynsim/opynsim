@@ -620,3 +620,16 @@ def test_render_model_in_state_can_be_given_a_scene_cache():
     # i.e. it can be reused
     opynsim.render_model_in_state(model, state, background_color=opynsim.Color(1.0, 0.0, 0.0, 1.0), scene_cache=scene_cache)
     opynsim.render_model_in_state(model, state, background_color=opynsim.Color(0.0, 1.0, 0.0, 1.0), scene_cache=scene_cache)
+
+def test_data_frame_slice_works():
+    import polars
+
+    polars_df = polars.DataFrame({
+        "col_a": [1.0, 2.0, 3.0, 4.0],
+        "col_b": [5.0, 6.0, 7.0, 8.0],
+    })
+    df = opynsim.DataFrame(polars_df)
+
+    assert df.slice(1).to_polars().equals(polars_df.slice(1))
+    assert df.slice(1, 2).to_polars().equals(polars_df.slice(1, 2))
+    assert df.slice(offset=1, length=2).to_polars().equals(polars_df.slice(1, 2))
