@@ -3,6 +3,7 @@
 #include <liboscar/utilities/c_string_view.h>
 #include <liboscar/utilities/copy_on_upd_ptr.h>
 
+#include <optional>
 #include <string>
 #include <tuple>
 #include <vector>

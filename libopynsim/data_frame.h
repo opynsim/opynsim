@@ -107,7 +107,10 @@ namespace opyn
         ///   caller to decide how to propagate metadata.
         DataFrame with_series(Series series) const;
 
-        /// Returns a new `DataFrame` containing only the `length` amount of rows starting from `offset`.
+        /// Returns a new `DataFrame` containing up to `length` rows of `*this`, starting at
+        /// row `offset`. If `length` is not provided, all rows from `offset` onwards are included.
+        ///
+        /// Out-of-range values are clamped. The `attrs` of `*this` are kept.
         DataFrame slice(size_t offset, std::optional<size_t> length = std::nullopt) const;
 
     private:

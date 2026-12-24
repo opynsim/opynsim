@@ -201,8 +201,7 @@ opyn::DataFrame opyn::DataFrame::slice(size_t offset, std::optional<size_t> leng
 {
     std::vector<Series> new_series{};
     new_series.reserve(series_.size());
-    for (const Series& entry : series_)
-    {
+    for (const Series& entry : series_) {
         new_series.push_back(entry.slice(offset, length));
     }
 
