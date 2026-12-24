@@ -694,6 +694,23 @@ namespace
 
                 See also: :meth:`__arrow_c_stream__` and :meth:`from_arrow`.
             )");
+        cls.def(
+            "slice",
+            &DataFrame::slice,
+            nb::arg("offset"),
+            nb::arg("length") = nb::none(),
+            R"(
+                Returns a new :class:`DataFrame` containing a contiguous subset of the rows in ``self``.
+
+                All columns and metadata (:attr:`attrs`) are kept. Out-of-range values are clamped
+                rather than raising an error, so the result may contain fewer than ``length`` rows
+                (or none).
+
+                Args:
+                    offset: The index of the first row to include. Must not be negative.
+                    length: The maximum number of rows to include. If ``None``, includes all rows
+                        from ``offset`` onwards.
+            )");
     }
 
     void def_symbol(nb::module_& m)

@@ -38,6 +38,19 @@ public:
         return Series{name_, new_values};
     }
 
+    Series slice(size_t offset, std::optional<size_t> length = std::nullopt) const
+    {
+        const size_t begin = std::min(offset, values_.size());
+        const size_t count = std::min(length.value_or(values_.size()), values_.size() - begin);
+
+        std::vector<double> new_values;
+        new_values.reserve(count);
+        for (size_t i = begin; i < begin + count; ++i) {
+            new_values.push_back(values_[i]);
+        }
+        return Series{name_, new_values};
+    }
+
     friend Series operator*(double lhs, const Impl& rhs)
     {
         std::vector<double> new_values;
@@ -105,6 +118,10 @@ std::vector<double> opyn::Series::to_list() const
 Series opyn::Series::map_elements(const std::function<double(double)>& f) const
 {
     return impl_->map_elements(f);
+}
+Series Series::slice(size_t offset, std::optional<size_t> length) const
+{
+    return impl_->slice(offset, length);
 }
 bool opyn::operator==(const Series& lhs, const Series& rhs)
 {

@@ -3,6 +3,7 @@
 #include <liboscar/utilities/c_string_view.h>
 #include <liboscar/utilities/copy_on_upd_ptr.h>
 
+#include <optional>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -55,6 +56,8 @@ namespace opyn
         /// Returns a new `Series` with the same `name` as `*this`, but with
         /// each data value replaced by `f(value)`.
         Series map_elements(const std::function<double(double)>& f) const;
+
+        Series slice(size_t offset, std::optional<size_t> length = std::nullopt) const;
 
     private:
         friend bool operator==(const Series&, const Series&);

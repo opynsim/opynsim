@@ -339,3 +339,104 @@ TEST(DataFrame, series_constructor_assigns_attributes)
 
     ASSERT_EQ(df.attrs(), attrs);
 }
+
+TEST(DataFrame, slice_copies_items_correctly)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    const DataFrame sliced = df.slice(2, 2);
+    ASSERT_EQ(sliced[0], (Series{"column1", {6.0,  9.0}}));
+    ASSERT_EQ(sliced[1], (Series{"column2", {7.0, 10.0}}));
+    ASSERT_EQ(sliced[2], (Series{"column3", {8.0, 11.0}}));
+}
+
+TEST(DataFrame, slice_copies_items_correctly_without_length)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    const DataFrame sliced = df.slice(2);
+    ASSERT_EQ(sliced[0], (Series{"column1", {6.0,  9.0, 12.0}}));
+    ASSERT_EQ(sliced[1], (Series{"column2", {7.0, 10.0, 13.0}}));
+    ASSERT_EQ(sliced[2], (Series{"column3", {8.0, 11.0, 14.0}}));
+}
+
+TEST(DataFrame, slice_keeps_attrs)
+{
+    const std::unordered_map<std::string, std::string> attrs = {
+        {"attr1", "val1"},
+        {"attr2", "val2"},
+    };
+
+    const DataFrame df{
+        std::vector{Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}}},
+        attrs};
+    const DataFrame sliced = df.slice(2);
+    ASSERT_EQ(sliced[0], (Series{"column1", {6.0,  9.0, 12.0}}));
+    ASSERT_EQ(sliced.attrs(), attrs);
+}
+
+TEST(DataFrame, slice_copies_items_correctly_with_out_of_range_length)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    const DataFrame sliced = df.slice(3, 100);
+    ASSERT_EQ(sliced[0], (Series{"column1", { 9.0, 12.0}}));
+    ASSERT_EQ(sliced[1], (Series{"column2", {10.0, 13.0}}));
+    ASSERT_EQ(sliced[2], (Series{"column3", {11.0, 14.0}}));
+}
+
+TEST(DataFrame, slice_copies_items_correctly_with_length_max)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    const DataFrame sliced = df.slice(2, std::numeric_limits<size_t>::max());
+    ASSERT_EQ(sliced[0], (Series{"column1", {6.0,  9.0, 12.0}}));
+    ASSERT_EQ(sliced[1], (Series{"column2", {7.0, 10.0, 13.0}}));
+    ASSERT_EQ(sliced[2], (Series{"column3", {8.0, 11.0, 14.0}}));
+}
+
+TEST(DataFrame, slice_returns_zero_rows_but_keeps_columns_when_range_is_empty)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+    const DataFrame expected{std::vector<std::string>{"column1", "column2", "column3"}, {{}, {}, {}}};
+
+    ASSERT_EQ(df.slice(5), expected) << "offset at the end";
+    ASSERT_EQ(df.slice(100), expected) << "offset past the end";
+    ASSERT_EQ(df.slice(1, 0), expected) << "zero length";
+}
+
+TEST(DataFrame, slice_from_zero_keeps_all_data)
+{
+    const DataFrame df{std::vector{
+        Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
+        Series{"column2", {1.0, 4.0, 7.0, 10.0, 13.0}},
+        Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
+    }};
+
+    ASSERT_EQ(df.slice(0), df);
+}
+
+TEST(DataFrame, slice_empty_DataFrame_equals_default)
+{
+    ASSERT_EQ(DataFrame{}.slice(0), DataFrame{});
+}
