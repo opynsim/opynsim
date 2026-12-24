@@ -383,7 +383,7 @@ TEST(DataFrame, slice_keeps_attrs)
     ASSERT_EQ(sliced.attrs(), attrs);
 }
 
-TEST(DataFrame, slice_copies_items_correctly_with_length_too_large)
+TEST(DataFrame, slice_copies_items_correctly_with_out_of_range_length)
 {
     const DataFrame df{std::vector{
         Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
@@ -425,7 +425,7 @@ TEST(DataFrame, slice_returns_zero_rows_but_keeps_columns_when_range_is_empty)
     ASSERT_EQ(df.slice(1, 0), expected) << "zero length";
 }
 
-TEST(DataFrame, slice_keeps_all_with_offset_zero)
+TEST(DataFrame, slice_from_zero_keeps_all_data)
 {
     const DataFrame df{std::vector{
         Series{"column1", {0.0, 3.0, 6.0,  9.0, 12.0}},
@@ -433,11 +433,10 @@ TEST(DataFrame, slice_keeps_all_with_offset_zero)
         Series{"column3", {2.0, 5.0, 8.0, 11.0, 14.0}},
     }};
 
-    const DataFrame sliced = df.slice(0);
-    ASSERT_EQ(sliced, df);
+    ASSERT_EQ(df.slice(0), df);
 }
 
-TEST(DataFrame, slice_empty_frame_equals_default)
+TEST(DataFrame, slice_empty_DataFrame_equals_default)
 {
     ASSERT_EQ(DataFrame{}.slice(0), DataFrame{});
 }
